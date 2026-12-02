@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14223f">
+<title>{{ page_title }}{% unless page_title contains shop.name %} · {{ shop.name }}{% endunless %}</title>
+{%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+<link rel="canonical" href="{{ canonical_url }}">
+{%- if settings.favicon != blank -%}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">{%- endif -%}
+{% render 'cz-meta' %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+{{ 'cruzinha.css' | asset_url | stylesheet_tag }}
+{{ content_for_header }}
+</head>
+<body class="t-{{ template.name }}">
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+{% section 'cz-faixa' %}
+{% section 'cz-header' %}
+<main id="main">
+{{ content_for_layout }}
+</main>
+{% section 'cz-footer' %}
+<div class="scrim" id="scrim"></div>
+{%- unless template.name == 'product' -%}{% render 'cz-ficha', inline: false, modelo: '', titulo: '', preco: '' %}{%- endunless -%}
+{%- unless template.name == 'cart' or settings.modo_catalogo -%}
+<div class="sheet" id="carrinho" role="dialog" aria-modal="true" aria-labelledby="cTitulo">
+  <button class="close" data-fechar aria-label="Fechar">×</button>
+  <div id="cVista"></div>
+</div>
+{%- endunless -%}
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+{% render 'cz-partilha' %}
+{% render 'cz-dados' %}
+<script src="{{ 'cz-motifs.js' | asset_url }}" defer></script>
+<script src="{{ 'cz-geom.js' | asset_url }}" defer></script>
+<script src="{{ 'cz-loja.js' | asset_url }}" defer></script>
+</body>
+</html>
