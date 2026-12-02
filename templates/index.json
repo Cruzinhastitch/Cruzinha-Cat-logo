@@ -1,0 +1,219 @@
+{
+  "sections": {
+    "hero": {
+      "type": "cz-hero",
+      "settings": {}
+    },
+    "perks": {
+      "type": "cz-perks",
+      "blocks": {
+        "p0": {
+          "type": "perk",
+          "settings": {
+            "icone": "check",
+            "texto": "Tudo incluído: caixa, contra-tampa, fios, agulha e esquema"
+          }
+        },
+        "p1": {
+          "type": "perk",
+          "settings": {
+            "icone": "cruz",
+            "texto": "Fácil: furos só onde há pontos, sem bastidor"
+          }
+        },
+        "p2": {
+          "type": "perk",
+          "settings": {
+            "icone": "mais",
+            "texto": "Feito em Portugal, peça a peça"
+          }
+        },
+        "p3": {
+          "type": "perk",
+          "settings": {
+            "icone": "carta",
+            "texto": "Fios Anchor originais"
+          }
+        }
+      },
+      "block_order": [
+        "p0",
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {}
+    },
+    "colecoes": {
+      "type": "cz-colecoes",
+      "blocks": {
+        "c0": {
+          "type": "colecao",
+          "settings": {
+            "nome": "Natal",
+            "tag": "Natal",
+            "data": "Até 24 de dezembro",
+            "cor": "#c72b3b",
+            "fundo": "#14223f"
+          }
+        },
+        "c1": {
+          "type": "colecao",
+          "settings": {
+            "nome": "Portugal",
+            "tag": "Portugal",
+            "data": "Todo o ano",
+            "cor": "#2d4f7d",
+            "fundo": "#e3ecf6"
+          }
+        },
+        "c2": {
+          "type": "colecao",
+          "settings": {
+            "nome": "Dia dos Namorados",
+            "tag": "Dia dos Namorados",
+            "data": "14 de fevereiro",
+            "cor": "#c72b3b",
+            "fundo": "#fbe1e5"
+          }
+        },
+        "c3": {
+          "type": "colecao",
+          "settings": {
+            "nome": "Dia da Mãe",
+            "tag": "Dia da Mãe",
+            "data": "2 de maio",
+            "cor": "#2f5a32",
+            "fundo": "#e5efdf"
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {}
+    },
+    "kits": {
+      "type": "cz-kits",
+      "settings": {}
+    },
+    "vales": {
+      "type": "cz-vales",
+      "settings": {}
+    },
+    "clientes": {
+      "type": "cz-clientes",
+      "settings": {}
+    },
+    "como": {
+      "type": "cz-como",
+      "settings": {}
+    },
+    "perguntas": {
+      "type": "cz-perguntas",
+      "blocks": {
+        "q0": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "Nunca bordei. Consigo fazer?",
+            "resposta": "<p>Sim. A tampa já tem os furos no sítio certo, por isso não precisas de bastidor nem de contar a tela. O esquema mostra cada ponto a cores e o kit traz as instruções. Vê o <a href=\"#guia\">guia passo a passo</a> aqui em baixo.</p>"
+          }
+        },
+        "guia": {
+          "type": "guia",
+          "settings": {}
+        },
+        "q1": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "O que vem dentro do kit?",
+            "resposta": "<p>A caixa impressa em 3D (base, tampa furada e contra-tampa), os fios Anchor das cores do desenho já cortados à medida, uma agulha de ponta romba e o esquema a cores com instruções.</p>"
+          }
+        },
+        "q2": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "Porque é que a tampa não é toda furada?",
+            "resposta": "<p>Porque só leva furos onde há pontos: o resto fica liso e a cor da caixa faz de fundo. Borda-se mais depressa e o desenho destaca-se. Na ficha de cada kit sugerimos a cor de caixa que fica melhor e avisamos se o desenho se perde. Se preferires o fundo todo bordado, escolhe «Com fundo bordado»: a tampa vem toda furada e o kit traz os fios para o fundo (+3 € a +8 €, conforme o tamanho).</p>"
+          }
+        },
+        "q3": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "Para que serve a contra-tampa?",
+            "resposta": "<p>É uma tampinha lisa que encaixa por dentro da tampa depois de bordares. Fica a 2 mm dos fios, esconde as costas do bordado e protege-o. Por dentro, a caixa fica limpa.</p>"
+          }
+        },
+        "q4": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "Que tamanhos há?",
+            "resposta": "<p>Três tamanhos, redondos ou quadrados: 85, 100 e 125 mm, todos com 5 cm de altura. A de 85 mm faz-se numa tarde; a de 125 mm é um projeto para vários serões.</p>"
+          }
+        },
+        "q5": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "Quanto tempo demora a bordar?",
+            "resposta": "<p>Depende do tamanho: cerca de 2 a 3 horas na caixa de 85 mm e mais na de 125 mm. Em cada kit indicamos o número de pontos e o tempo aproximado.</p>"
+          }
+        },
+        "q6": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "Posso bordar uma frase ou um desenho meu?",
+            "resposta": "<p>Sim. No kit «A tua frase» escreves o texto e vês logo como fica; a loja diz quantas letras cabem em cada tamanho. No kit «Desenha a tua» pintas a tampa ponto a ponto, com as cores de fio da loja.</p>"
+          }
+        },
+        "q7": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "Posso personalizar?",
+            "resposta": "<p>Sim. O kit Inicial leva uma ou duas letras à tua escolha, e em todos os kits escolhes a forma, o tamanho e a cor da caixa. A tampa e a base podem ter cores diferentes, à escolha entre treze: branco marfim, branco osso, preto carvão, azul escuro, azul gelo, verde escuro, verde relva, verde maçã, bege, chocolate, amarelo limão, laranja tangerina e lilás.</p>"
+          }
+        },
+        "q8": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "Quanto custa o envio?",
+            "resposta": "<p>Há duas opções para Portugal continental: <b>InPost</b>, levantas num cacifo ou Ponto Pack perto de ti, por 4,50 €; ou <b>CTT</b>, entregue em casa, por 6,00 €. A partir de 40 € o envio é grátis nas duas. Os vales-oferta seguem por email, sem portes.</p>"
+          }
+        },
+        "q9": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "E se a pessoa não gostar de bordar?",
+            "resposta": "<p>Escolhe «Já bordado» e recebe a caixa pronta, bordada à mão com as cores que escolheres e com a contra-tampa já posta. Com o fundo todo bordado, só na caixa redonda de 85 mm.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q0",
+        "guia",
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7",
+        "q8",
+        "q9"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "perks",
+    "colecoes",
+    "kits",
+    "vales",
+    "clientes",
+    "como",
+    "perguntas"
+  ]
+}

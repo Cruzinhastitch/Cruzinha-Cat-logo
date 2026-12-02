@@ -1,0 +1,25 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vale-oferta · {{ shop.name }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+{{ 'cruzinha.css' | asset_url | stylesheet_tag }}
+{{ content_for_header }}
+</head>
+<body>
+<div class="wrap narrow gc">
+  <div class="vcard" aria-hidden="true"><span class="vlogo">{{ shop.name | escape }}</span><b>{{ gift_card.initial_value | money_without_trailing_zeros }}</b><span>Vale-oferta</span></div>
+  {%- if gift_card.enabled == false or gift_card.expired -%}<p class="err">Este vale já não está ativo.</p>{%- endif -%}
+  <h1 style="margin:0 0 6px">O teu vale-oferta</h1>
+  {%- if gift_card.message != blank -%}<p>«{{ gift_card.message | escape }}»</p>{%- endif -%}
+  <p>Saldo disponível: <b>{{ gift_card.balance | money }}</b></p>
+  <p>Código: <span class="gccode">{{ gift_card.code | format_code }}</span></p>
+  {%- if gift_card.expires_on -%}<p class="hint">Válido até {{ gift_card.expires_on | date: '%d/%m/%Y' }}</p>{%- endif -%}
+  <p class="hint">Escolhe o teu kit na loja e usa este código no pagamento.</p>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="cta" href="{{ shop.url }}">Ir à loja</a><button class="cta ghost" type="button" onclick="window.print()" style="color:var(--ink);border-color:var(--line)">Imprimir</button></div>
+</div>
+</body>
+</html>
