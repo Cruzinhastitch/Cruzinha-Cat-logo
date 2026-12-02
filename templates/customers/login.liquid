@@ -1,0 +1,4 @@
+<div class="wrap narrow pagina"><h1>Entrar</h1>
+{%- form 'customer_login' -%}{{ form.errors | default_errors }}<div class="form-grid"><input class="inp" type="email" name="customer[email]" placeholder="Email" autocomplete="email" aria-label="Email"><input class="inp" type="password" name="customer[password]" placeholder="Palavra-passe" autocomplete="current-password" aria-label="Palavra-passe"><button class="cta" type="submit">Entrar</button></div>{%- endform -%}
+<p><a href="{{ routes.account_register_url }}">Criar conta</a></p>
+{%- form 'recover_customer_password' -%}{{ form.errors | default_errors }}{%- if form.posted_successfully? -%}<p>Enviámos-te um email para mudares a palavra-passe.</p>{%- endif -%}<details><summary>Esqueci-me da palavra-passe</summary><div class="form-grid"><input class="inp" type="email" name="email" placeholder="Email" aria-label="Email"><button class="cta" type="submit">Enviar</button></div></details>{%- endform -%}</div>

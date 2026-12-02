@@ -1,1 +1,1 @@
-temp
+<div class="wrap narrow pagina"><h1>Moradas</h1>{%- paginate customer.addresses by 10 -%}{%- for a in customer.addresses -%}<div class="pdesc">{{ a | format_address }}</div>{%- endfor -%}{%- endpaginate -%}<p class="hint">Podes acrescentar ou mudar moradas no pagamento da próxima encomenda.</p><p><a href="{{ routes.account_url }}">Voltar à conta</a></p></div>
