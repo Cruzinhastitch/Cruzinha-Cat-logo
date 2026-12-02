@@ -25,7 +25,7 @@ function naPaleta(c){if(!c||PALETA.includes(c))return c;if(MAPA[c])return MAPA[c
  const [r,g,b]=[1,3,5].map(i=>parseInt(BY[c][2].slice(i,i+2),16));let best=PALETA[0],bd=1e9;
  for(const p of PALETA){const [R,G,B]=[1,3,5].map(i=>parseInt(BY[p][2].slice(i,i+2),16)),d=(R-r)**2+(G-g)**2+(B-b)**2;if(d<bd){bd=d;best=p}}return best}
 const MODELOS=[
-{id:"painatal",nome:"Pai Natal",tema:"Natal",fundo:"738",min:25,d:x=>{
+{id:"painatal",nome:"Pai Natal",tema:"Natal",fundo:"738",min:25,simZona:[30,35,70,49],d:x=>{
  const neve=(cx,cy,s)=>{L(x,[[cx-s,cy],[cx+s,cy]],3,"3865","butt");L(x,[[cx,cy-s],[cx,cy+s]],3,"3865","butt")};
  neve(12,14,4.5);neve(89,44,4.5);neve(11,52,4.5);neve(88,10,3.5);
  x.fillStyle=K("321");x.beginPath();x.moveTo(28,30);x.bezierCurveTo(29,10,48,4,59,6);x.bezierCurveTo(69,8,76,15,79,24);x.lineTo(73,28);x.closePath();x.fill();
@@ -258,6 +258,11 @@ function rasterizar(m,n,opt){const S=10,c=document.createElement("canvas");c.wid
   if(opaque>=0.42*(S/2)**2){let best=null,bv=0;for(const kk in cnt)if(cnt[kk]>bv){bv=cnt[kk];best=kk}g[r*n+k]=best}}
  if(m.sim)for(let r=0;r<n;r++)for(let k=0;k<Math.floor(n/2);k++)g[r*n+n-1-k]=g[r*n+k];
  if(m.simV)for(let r=0;r<Math.floor(n/2);r++)for(let k=0;k<n;k++)g[(n-1-r)*n+k]=g[r*n+k];
+ if(m.simZona){/* zona do desenho que tem de ficar simétrica (ex.: olhos): copia a metade com menos pontos escuros para a outra */
+  const [x0,y0,x1,y1]=m.simZona,cc=v=>(v+0.5)*100/n,esc=m.simCor||"310",rows=[],ks=[];
+  for(let r=0;r<n;r++)if(cc(r)>=y0&&cc(r)<=y1)rows.push(r);for(let k=0;k<Math.floor(n/2);k++)if(cc(k)>=x0)ks.push(k);
+  let ne=0,nd=0;for(const r of rows)for(const k of ks){if(g[r*n+k]===esc)ne++;if(g[r*n+n-1-k]===esc)nd++}
+  for(const r of rows)for(const k of ks){if(ne<=nd)g[r*n+n-1-k]=g[r*n+k];else g[r*n+k]=g[r*n+n-1-k]}}
  if(m.post)m.post(g,n);
  if(opt&&opt.paleta)for(let i=0;i<g.length;i++)g[i]=naPaleta(g[i]);return g}
 
