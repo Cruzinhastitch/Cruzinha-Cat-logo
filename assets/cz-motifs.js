@@ -25,7 +25,7 @@ function naPaleta(c){if(!c||PALETA.includes(c))return c;if(MAPA[c])return MAPA[c
  const [r,g,b]=[1,3,5].map(i=>parseInt(BY[c][2].slice(i,i+2),16));let best=PALETA[0],bd=1e9;
  for(const p of PALETA){const [R,G,B]=[1,3,5].map(i=>parseInt(BY[p][2].slice(i,i+2),16)),d=(R-r)**2+(G-g)**2+(B-b)**2;if(d<bd){bd=d;best=p}}return best}
 const MODELOS=[
-{id:"painatal",nome:"Pai Natal",tema:"Natal",fundo:"738",min:25,simZona:[30,35,70,49],d:x=>{
+{id:"painatal",nome:"Pai Natal",tema:"Natal",fundo:"738",min:25,d:x=>{
  const neve=(cx,cy,s)=>{L(x,[[cx-s,cy],[cx+s,cy]],3,"3865","butt");L(x,[[cx,cy-s],[cx,cy+s]],3,"3865","butt")};
  neve(12,14,4.5);neve(89,44,4.5);neve(11,52,4.5);neve(88,10,3.5);
  x.fillStyle=K("321");x.beginPath();x.moveTo(28,30);x.bezierCurveTo(29,10,48,4,59,6);x.bezierCurveTo(69,8,76,15,79,24);x.lineTo(73,28);x.closePath();x.fill();
@@ -178,7 +178,7 @@ const MODELOS=[
  P(x,[[44,64],[32,96],[50,76]],"820");
  E(x,50,58,11,20,0,"820");E(x,50,64,7,13,0,"3865");Cc(x,50,32,10,"820");Cc(x,50,40,5.5,"321");
  P(x,[[46,24],[50,16],[54,24]],"310");Cc(x,44,30,2.2,"3865")}},
-{id:"sardinha",fundo:"3865",min:19,nome:"Sardinhas",tema:"Portugal",d:x=>{
+{id:"sardinha",assim:true,fundo:"3865",min:19,nome:"Sardinhas",tema:"Portugal",d:x=>{
  const sard=(cy,dir)=>{x.save();x.translate(50,cy);x.scale(dir,1);x.translate(-50,-cy);
   P(x,[[84,cy],[100,cy-12],[95,cy],[100,cy+12]],"798");
   E(x,48,cy,40,12,0,"415");x.save();x.beginPath();x.ellipse(48,cy,40,12,0,0,7);x.clip();Rr(x,0,cy-14,110,12,"798");Rr(x,0,cy-2,110,2.4,"820");x.restore();
@@ -251,18 +251,20 @@ const MODELOS=[
 function rasterizar(m,n,opt){const S=10,c=document.createElement("canvas");c.width=c.height=n*S;const x=c.getContext("2d");
  x.scale(n*S/100,n*S/100);USED=new Set();m.d(x,opt);const cols=[...USED];USED=null;const d=x.getImageData(0,0,n*S,n*S).data;
  const used=cols.map(k=>[k,BY[k][2],[1,3,5].map(i=>parseInt(BY[k][2].slice(i,i+2),16))]);
- const g=new Array(n*n).fill("");
+ const g=new Array(n*n).fill(""),CN=new Array(n*n),OP=new Array(n*n);
  for(let r=0;r<n;r++)for(let k=0;k<n;k++){const cnt={};let opaque=0;
   for(let yy=1;yy<S;yy+=2)for(let xx=1;xx<S;xx+=2){const i=((r*S+yy)*n*S+k*S+xx)*4;if(d[i+3]<128)continue;opaque++;
    let b=null,bd=1e9;for(const u of used){const e=(u[2][0]-d[i])**2+(u[2][1]-d[i+1])**2+(u[2][2]-d[i+2])**2;if(e<bd){bd=e;b=u[0]}}cnt[b]=(cnt[b]||0)+1}
+  CN[r*n+k]=cnt;OP[r*n+k]=opaque;
   if(opaque>=0.42*(S/2)**2){let best=null,bv=0;for(const kk in cnt)if(cnt[kk]>bv){bv=cnt[kk];best=kk}g[r*n+k]=best}}
+ /* simetria: onde o desenho original é simétrico (espelho em x=50), o par de quadradinhos espelhados decide-se em conjunto */
+ if(!m.sim&&!m.assim){const NS=n*S,px=(X,Y)=>{const i=(Y*NS+X)*4;return d[i+3]<128?-1:(d[i]>>4)<<8|(d[i+1]>>4)<<4|(d[i+2]>>4)};
+  for(let r=0;r<n;r++)for(let k=0;k<Math.floor(n/2);k++){const k2=n-1-k;let tot=0,ig=0;
+   for(let yy=0;yy<S;yy++)for(let xx=0;xx<S;xx++){const Y=r*S+yy,X=k*S+xx;tot++;if(px(X,Y)===px(NS-1-X,Y))ig++}
+   if(ig/tot<0.93)continue;const a=CN[r*n+k],b=CN[r*n+k2],c={};for(const q in a)c[q]=(c[q]||0)+a[q];for(const q in b)c[q]=(c[q]||0)+b[q];
+   let v="";if(OP[r*n+k]+OP[r*n+k2]>=2*0.42*(S/2)**2){let bv=0;for(const q in c)if(c[q]>bv){bv=c[q];v=q}}g[r*n+k]=v;g[r*n+k2]=v}}
  if(m.sim)for(let r=0;r<n;r++)for(let k=0;k<Math.floor(n/2);k++)g[r*n+n-1-k]=g[r*n+k];
  if(m.simV)for(let r=0;r<Math.floor(n/2);r++)for(let k=0;k<n;k++)g[(n-1-r)*n+k]=g[r*n+k];
- if(m.simZona){/* zona do desenho que tem de ficar simétrica (ex.: olhos): copia a metade com menos pontos escuros para a outra */
-  const [x0,y0,x1,y1]=m.simZona,cc=v=>(v+0.5)*100/n,esc=m.simCor||"310",rows=[],ks=[];
-  for(let r=0;r<n;r++)if(cc(r)>=y0&&cc(r)<=y1)rows.push(r);for(let k=0;k<Math.floor(n/2);k++)if(cc(k)>=x0)ks.push(k);
-  let ne=0,nd=0;for(const r of rows)for(const k of ks){if(g[r*n+k]===esc)ne++;if(g[r*n+n-1-k]===esc)nd++}
-  for(const r of rows)for(const k of ks){if(ne<=nd)g[r*n+n-1-k]=g[r*n+k];else g[r*n+k]=g[r*n+n-1-k]}}
  if(m.post)m.post(g,n);
  if(opt&&opt.paleta)for(let i=0;i<g.length;i++)g[i]=naPaleta(g[i]);return g}
 
