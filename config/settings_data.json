@@ -1,1 +1,10 @@
-temp
+{
+  "current": {
+    "portes_gratis": 40,
+    "duo_desconto": 2.9,
+    "modo_catalogo": true,
+    "instagram": "cruzinha.pt",
+    "texto_encomendar": "Encomendar por mensagem"
+  },
+  "presets": {}
+}

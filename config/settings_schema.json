@@ -1,0 +1,64 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Cruzinha",
+    "theme_version": "1.0.0",
+    "theme_author": "Cruzinha",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Encomendas",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "modo_catalogo",
+        "label": "Modo catálogo (sem carrinho)",
+        "default": true,
+        "info": "Ligado: a loja mostra os produtos mas não vende. Os botões de compra passam a abrir o Direct do Instagram, com o resumo do pedido copiado."
+      },
+      {
+        "type": "text",
+        "id": "instagram",
+        "label": "Conta do Instagram (sem @)",
+        "default": "cruzinha.pt"
+      },
+      {
+        "type": "text",
+        "id": "texto_encomendar",
+        "label": "Texto do botão",
+        "default": "Encomendar por mensagem"
+      }
+    ]
+  },
+  {
+    "name": "Loja",
+    "settings": [
+      {
+        "type": "number",
+        "id": "portes_gratis",
+        "label": "Portes grátis a partir de (€)",
+        "default": 40,
+        "info": "Só mostra a barra no carrinho. Os portes a sério configuras em Definições > Envio e entrega."
+      },
+      {
+        "type": "number",
+        "id": "duo_desconto",
+        "label": "Desconto do Pack Duo (€)",
+        "default": 2.9,
+        "info": "Só serve para a sugestão no carrinho. O desconto a sério é um desconto automático."
+      },
+      {
+        "type": "product",
+        "id": "vale_produto",
+        "label": "Produto do vale-oferta",
+        "info": "Um cartão de oferta (Produtos > Cartões de oferta). Se ficar vazio, usa o produto com o URL vale-oferta."
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Ícone do separador (favicon)"
+      }
+    ]
+  }
+]
