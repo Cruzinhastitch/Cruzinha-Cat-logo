@@ -3,7 +3,8 @@
   <div><b style="color:#fff">Ajuda</b><br>
     {%- for policy in shop.policies -%}<a href="{{ policy.url }}">{{ policy.title | escape }}</a><br>{%- endfor -%}
     <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de reclamações eletrónico</a></div>
-  <div style="max-width:44ch"><b style="color:#fff">Contactos</b><br>{{ section.settings.contactos }}</div>
+  {%- assign cz_ig = settings.instagram | default: 'cruzinha.pt' | remove: '@' | strip -%}
+  <div style="max-width:44ch"><b style="color:#fff">Contactos</b><br>Fala connosco no Instagram:<br><a href="https://instagram.com/{{ cz_ig }}" target="_blank" rel="noopener" style="font-weight:800">@{{ cz_ig }}</a></div>
 </div></footer>
 
 {% schema %}
@@ -26,7 +27,7 @@
       "type": "richtext",
       "id": "contactos",
       "label": "Contactos",
-      "default": "<p>Escreve-nos para ola@exemplo.pt</p>"
+      "default": "<p></p>"
     }
   ]
 }
