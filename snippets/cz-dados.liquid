@@ -1,0 +1,23 @@
+{%- comment -%} Produtos e definições que o cz-loja.js usa. Cada kit tem a etiqueta modelo:<id>. {%- endcomment -%}
+{%- assign vp = settings.vale_produto -%}
+{%- if vp == blank -%}{%- assign vp = all_products['vale-oferta'] -%}{%- endif -%}
+<script>
+window.CZ = {
+  catalogo: {{ settings.modo_catalogo | json }},
+  ig: {{ settings.instagram | default: 'cruzinha.pt' | remove: '@' | strip | json }},
+  txtEncomendar: {{ settings.texto_encomendar | default: 'Encomendar por mensagem' | json }},
+  gratis: {{ settings.portes_gratis | default: 40 | times: 100 | round }},
+  duo: {{ settings.duo_desconto | default: 0 | times: 100 | round }},
+  colecoes: window.CZ_COLS || [],
+  produtos: [
+  {%- for p in collections.all.products -%}
+    {%- assign modelo = '' -%}
+    {%- for t in p.tags -%}{%- assign tl = t | downcase | strip -%}{%- if tl contains 'modelo:' -%}{%- assign modelo = tl | remove: 'modelo:' | strip -%}{%- endif -%}{%- endfor -%}
+    {"h":{{ p.handle | json }},"t":{{ p.title | json }},"u":{{ p.url | json }},"m":{{ modelo | json }},"g":{{ p.gift_card? | json }},"tags":{{ p.tags | json }},"v":[
+      {%- for v in p.variants -%}{"id":{{ v.id }},"o":[{{ v.option1 | json }},{{ v.option2 | json }},{{ v.option3 | json }}],"p":{{ v.price }},"a":{{ v.available | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}
+    ]}{%- unless forloop.last -%},{%- endunless -%}
+  {%- endfor -%}
+  ],
+  vale: {%- if vp != blank -%}{"h":{{ vp.handle | json }},"t":{{ vp.title | json }},"v":[{%- for v in vp.variants -%}{"id":{{ v.id }},"o":[{{ v.option1 | json }}],"p":{{ v.price }},"a":{{ v.available | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}{%- else -%}null{%- endif -%}
+};
+</script>

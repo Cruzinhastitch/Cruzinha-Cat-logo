@@ -1,0 +1,53 @@
+<div class="sheet{% if inline %} inline open{% endif %}" id="ficha" {% if inline %}data-modelo="{{ modelo | escape }}"{% else %}role="dialog" aria-modal="true"{% endif %} aria-labelledby="fNome">
+  {%- unless inline -%}<button class="close" data-fechar aria-label="Fechar">×</button>{%- endunless -%}
+  <div class="fgrid2">
+    <div class="fpic">
+      <div class="vtop"><div class="toggle" id="fVista"><button data-v="bordado" class="on">Caixa bordada</button><button data-v="esquema">Ver o esquema</button></div><button class="pbtn" id="fPartilhar">Partilhar</button></div>
+      <div class="zw" id="fZw"><canvas id="fCanvas"></canvas></div>
+      <div class="zoom" id="fZoom" hidden><button id="fZm" aria-label="Afastar">−</button><span id="fZv">100%</span><button id="fZp" aria-label="Aproximar">+</button><button class="zmov" id="fMover" hidden>✋ Mover</button></div>
+      <div class="leg" id="fLeg" hidden></div>
+      <div id="fDesBox" class="ftools" style="display:none">
+        <p class="tdica">Desenha na tampa: cada quadradinho é um ponto de cruz. Usa o + para aproximar e fazer os pormenores.</p>
+        <div class="opt" id="fFerr"><button class="optb on" data-v="pincel">✏️ Pincel</button><button class="optb" data-v="borracha">Borracha</button><button class="optb" data-v="balde">Preencher</button><button class="optb" data-v="limpar">Limpar tudo</button></div>
+        <div class="tlab">Cor do fio</div><div class="sw" id="fDCor"></div>
+        <div id="fDFundoBox"><div class="tlab">Cor do fundo bordado</div><div class="sw" id="fDFundo"></div></div>
+        <p class="err" id="fDesErr" style="color:#ffb3b3"></p>
+      </div>
+    </div>
+    <div class="fbody">
+      <span class="tag gold" id="fTema"></span>
+      {%- if inline -%}<h1 id="fNome" style="margin:8px 0 0;font-size:32px;line-height:1.1">{{ titulo | escape }}</h1>{%- else -%}<h2 id="fNome" style="margin-top:8px"></h2>{%- endif -%}
+      <div class="price" id="fPreco">{%- if inline -%}{{ preco }}{%- endif -%}</div>
+      <div class="lab">O que queres</div>
+      <div class="opt" id="fTipo"></div>
+      <div id="fFundoWrap"><div class="lab">Fundo</div>
+      <div class="opt" id="fFundo"></div></div>
+      <div class="lab">Forma da caixa</div>
+      <div class="opt" id="fForma">
+        <button class="optb on" data-v="redonda">Redonda<small>Ø 85 mm</small></button>
+        <button class="optb" data-v="quadrada">Quadrada<small>85 × 85 mm</small></button>
+      </div>
+      <div class="lab">Tamanho</div>
+      <div class="opt" id="fTam"></div>
+      <div id="fAltWrap"><div class="lab">Altura da caixa</div>
+      <div class="opt" id="fAlt"></div></div>
+      <div class="lab" id="fCorLab">Cor da tampa · <span id="fCorNome" style="color:var(--ink)"></span></div>
+      <div class="sw" id="fCor"></div>
+      <p class="hint" id="fCorAviso" aria-live="polite"></p>
+      <div id="fBaseWrap"><div class="lab">Cor da base · <span id="fBaseNome" style="color:var(--ink)"></span></div>
+      <div class="sw" id="fBase"></div></div>
+      <div id="fFraseBox" style="display:none">
+        <div class="lab"><label for="fTxt">A tua frase</label> <span id="fTxtN" style="float:right">0/0</span></div>
+        <textarea class="inp" id="fTxt" rows="3" placeholder="FELIZ NATAL" style="padding:10px 12px;resize:vertical;text-transform:uppercase"></textarea>
+        <p class="hint" id="fCap"></p><p class="hint" id="fTxtInfo" style="color:var(--green);font-weight:700"></p><p class="err" id="fTxtErr"></p>
+        <div class="lab">Cor das letras</div><div class="sw" id="fTCor"></div>
+        <div id="fTFundoBox"><div class="lab">Cor do fundo bordado</div><div class="sw" id="fTFundo"></div></div>
+      </div>
+      <div id="fLetraBox" style="display:none"><div class="lab"><label for="fLetra">A tua inicial (1 ou 2 letras)</label></div><input class="inp" id="fLetra" maxlength="2" value="A" style="max-width:140px"></div>
+      <p class="err" id="fAviso"></p>
+      <div class="facts"><div><b id="fPontos">0</b><span id="fPontosLab">pontos</span></div><div><b id="fTempo">0 h</b><span id="fTempoLab">a bordar</span></div><div><b id="fCores">0</b><span>cores de fio</span></div></div>
+      <ul class="inkit" id="fInkit"></ul>
+      <div class="buy"><span class="price p2" id="fPreco2"></span><div class="qty"><button id="fMenos" aria-label="Menos">−</button><span id="fQtd">1</span><button id="fMais" aria-label="Mais">+</button></div><button class="cta add" id="fJuntar">Juntar ao carrinho</button></div>
+    </div>
+  </div>
+</div>
