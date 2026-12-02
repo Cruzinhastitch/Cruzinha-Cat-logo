@@ -273,9 +273,20 @@ function rasterizar(m,n,opt){const S=10,c=document.createElement("canvas");c.wid
 function encaixa(m,W,H,ok,forma,opt){
  const ok2=(R,C)=>R>=0&&R<H&&C>=0&&C<W&&ok[R*W+C];
  const cabe=(R,C)=>ok2(R,C)&&ok2(R-1,C)&&ok2(R+1,C)&&ok2(R,C-1)&&ok2(R,C+1);
- const tenta=n=>{const t=rasterizar(m,n,opt),ox=Math.floor((W-n)/2),oy=Math.floor((H-n)/2);
-  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(t[r*n+k]&&!cabe(r+oy,k+ox))return null;return {n,t,ox,oy}};
+ /* limites da tampa (colunas e linhas com furos) */
+ let tc0=W,tc1=-1,tr0=H,tr1=-1;for(let i=0;i<W*H;i++)if(ok[i]){const c=i%W,r=(i-c)/W;if(c<tc0)tc0=c;if(c>tc1)tc1=c;if(r<tr0)tr0=r;if(r>tr1)tr1=r}
+ const tenta=(n,livre)=>{const t=rasterizar(m,n,opt);let c0=n,c1=-1,r0=n,r1=-1;
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(t[r*n+k]){if(k<c0)c0=k;if(k>c1)c1=k;if(r<r0)r0=r;if(r>r1)r1=r}
+  if(c1<0)return null;
+  /* centra o desenho (os pontos bordados) na tampa: igual margem à esquerda e à direita */
+  const sx=tc0+tc1-c0-c1,sy=tr0+tr1-r0-r1,centrado=sx%2===0,xs=centrado?[sx/2]:[Math.floor(sx/2),Math.ceil(sx/2)];
+  const ys=[Math.floor(sy/2),Math.ceil(sy/2),Math.floor((H-n)/2)];for(let d=1;d<=3;d++)ys.push(Math.floor(sy/2)-d,Math.ceil(sy/2)+d);
+  const serve=(ox,oy)=>{for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(t[r*n+k]&&!cabe(r+oy,k+ox))return false;return true};
+  if(livre)return {n,t,ox:xs[0],oy:Math.floor(sy/2),centrado};
+  for(const oy of [...new Set(ys)])for(const ox of xs)if(serve(ox,oy))return {n,t,ox,oy,centrado};return null};
  const n0=Math.max(5,forma==="redonda"&&m.quad?Math.floor(W/1.42):Math.min(W,H)-2);
  let best=null;for(let n=n0;n<=Math.max(W,H);n++){const r=tenta(n);if(r)best=r;else if(best)break}
- if(!best){const t=rasterizar(m,n0,opt);best={n:n0,t,ox:Math.floor((W-n0)/2),oy:Math.floor((H-n0)/2)}}
- return best}
+ if(best){if(!best.centrado)for(let n=best.n-1;n>=best.n-2&&n>=5;n--){const r=tenta(n);if(r&&r.centrado){best=r;break}}return best}
+ /* nada cabe com margem: usa o tamanho de base, centrado */
+ for(let n=n0;n>=n0-2&&n>=5;n--){const r=tenta(n,true);if(r&&r.centrado)return r}
+ return tenta(n0,true)||{n:n0,t:rasterizar(m,n0,opt),ox:Math.floor((W-n0)/2),oy:Math.floor((H-n0)/2)}}
