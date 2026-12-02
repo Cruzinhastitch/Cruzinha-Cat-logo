@@ -1,0 +1,34 @@
+{%- assign hoje = 'now' | date: '%Y%m%d' | plus: 0 -%}
+{%- assign fim = section.settings.ate | remove: '-' | strip | plus: 0 -%}
+{%- if section.settings.mostrar and section.settings.texto != blank -%}
+  {%- if fim == 0 or hoje <= fim -%}
+  <div class="faixa" id="faixa" data-ate="{{ section.settings.ate | escape }}" hidden><span>{{ section.settings.texto | escape }}</span><button aria-label="Fechar aviso">×</button></div>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Faixa de aviso",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "mostrar",
+      "label": "Mostrar a faixa",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "texto",
+      "label": "Texto",
+      "default": "🎄 Encomenda até 18 de dezembro para receberes antes do Natal"
+    },
+    {
+      "type": "text",
+      "id": "ate",
+      "label": "Esconder a partir de (AAAA-MM-DD)",
+      "default": "2026-12-18",
+      "info": "Depois deste dia a faixa desaparece sozinha. Deixa vazio para mostrar sempre."
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,34 @@
+{%- if settings.modo_catalogo -%}
+{%- assign cz_ig = settings.instagram | default: 'cruzinha.pt' | remove: '@' | strip -%}
+<section class="cartpage"><div class="wrap narrow" style="text-align:center;padding:40px 0">
+  <p style="font-size:44px;margin:0">🧵</p>
+  <h1 style="margin:4px 0 12px;font-size:28px">Encomendas por mensagem</h1>
+  <p>Por agora as encomendas fazem-se pelo Instagram. Escolhe o teu kit, carrega em «{{ settings.texto_encomendar | default: 'Encomendar por mensagem' | escape }}» e cola o resumo na conversa.</p>
+  <p><a class="cta" style="display:inline-flex;text-decoration:none" href="https://ig.me/m/{{ cz_ig }}" target="_blank" rel="noopener">Abrir o Direct</a> <a class="cta" style="display:inline-flex;text-decoration:none;background:var(--night)" href="{{ routes.root_url }}#kits">Ver os kits</a></p>
+</div></section>
+{%- else -%}
+<section class="cartpage"><div class="wrap narrow">
+  <div id="cVista">
+    <h1 id="cTitulo" style="margin:4px 0 12px;font-size:28px">O teu carrinho</h1>
+    {%- if cart.item_count > 0 -%}
+    <form action="{{ routes.cart_url }}" method="post">
+      {%- for item in cart.items -%}
+      <div class="cit"><div></div><div><h4>{{ item.product.title | escape }}</h4><p>{{ item.variant.title | escape }}</p><p><b>{{ item.final_line_price | money }}</b></p></div>
+        <input class="inp" type="number" name="updates[]" value="{{ item.quantity }}" min="0" style="width:70px" aria-label="Quantidade"></div>
+      {%- endfor -%}
+      <div class="tot"><span class="big">Total</span><span class="big">{{ cart.total_price | money }}</span></div>
+      <button class="cta" type="submit" name="checkout" style="width:100%;justify-content:center">Finalizar encomenda</button>
+    </form>
+    {%- else -%}
+    <div class="empty"><p style="font-size:44px;margin:0">🧵</p><p>O carrinho está vazio.</p><a class="cta" href="{{ routes.root_url }}#kits">Ver os kits</a></div>
+    {%- endif -%}
+  </div>
+</div></section>
+
+{%- endif -%}
+{% schema %}
+{
+  "name": "Carrinho",
+  "settings": []
+}
+{% endschema %}

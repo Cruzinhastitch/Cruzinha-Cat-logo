@@ -1,0 +1,54 @@
+<section id="perguntas"><div class="wrap">
+  <div class="shead"><div><h2>{{ section.settings.titulo | escape }}</h2></div></div>
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+    {%- when 'guia' -%}<div {{ block.shopify_attributes }}>{% render 'cz-guia' %}</div>
+    {%- else -%}<details {{ block.shopify_attributes }}><summary>{{ block.settings.pergunta | escape }}</summary><div class="rte">{{ block.settings.resposta }}</div></details>
+    {%- endcase -%}
+  {%- endfor -%}
+</div></section>
+
+{% schema %}
+{
+  "name": "Perguntas frequentes",
+  "settings": [
+    {
+      "type": "text",
+      "id": "titulo",
+      "label": "Título",
+      "default": "Perguntas frequentes"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pergunta",
+      "name": "Pergunta",
+      "settings": [
+        {
+          "type": "text",
+          "id": "pergunta",
+          "label": "Pergunta",
+          "default": "Pergunta"
+        },
+        {
+          "type": "richtext",
+          "id": "resposta",
+          "label": "Resposta",
+          "default": "<p>Resposta</p>"
+        }
+      ]
+    },
+    {
+      "type": "guia",
+      "name": "Guia de como bordar",
+      "limit": 1,
+      "settings": []
+    }
+  ],
+  "presets": [
+    {
+      "name": "Perguntas frequentes"
+    }
+  ]
+}
+{% endschema %}

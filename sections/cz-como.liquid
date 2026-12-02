@@ -1,0 +1,94 @@
+<section id="como"><div class="wrap">
+  <div class="shead"><div><h2>{{ section.settings.titulo | escape }}</h2><p>{{ section.settings.sub | escape }}</p></div></div>
+  <div class="steps">
+    <div class="step"><div class="ico"><svg viewBox="0 0 32 32"><rect x="5" y="8" width="22" height="18" rx="4" fill="#c72b3b"/><rect x="4" y="5" width="24" height="6" rx="3" fill="#e04848"/></svg></div><h3>{{ section.settings.t1 | escape }}</h3><p>{{ section.settings.p1 | escape }}</p></div>
+    <div class="step"><div class="ico"><svg viewBox="0 0 32 32"><path d="M8 24L24 8" stroke="#14223f" stroke-width="2.5" stroke-linecap="round"/><path d="M9 9l14 14M23 9L9 23" stroke="#c72b3b" stroke-width="3.5" stroke-linecap="round" opacity=".85"/></svg></div><h3>{{ section.settings.t2 | escape }}</h3><p>{{ section.settings.p2 | escape }}</p></div>
+    <div class="step"><div class="ico"><svg viewBox="0 0 32 32"><path d="M16 27s-10-6-10-13a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 7-10 13-10 13z" fill="#c72b3b"/></svg></div><h3>{{ section.settings.t3 | escape }}</h3><p>{{ section.settings.p3 | escape }}</p></div>
+  </div>
+  {%- if section.settings.duo_titulo != blank -%}
+  <div class="duo"><div><h3>{{ section.settings.duo_titulo | escape }}</h3><p>{{ section.settings.duo_texto | escape }}</p></div><a class="cta" href="#kits" style="box-shadow:none">{{ section.settings.duo_botao | escape }}</a></div>
+  {%- endif -%}
+</div></section>
+
+{% schema %}
+{
+  "name": "Como funciona",
+  "settings": [
+    {
+      "type": "text",
+      "id": "titulo",
+      "label": "Título",
+      "default": "Como funciona"
+    },
+    {
+      "type": "text",
+      "id": "sub",
+      "label": "Subtítulo",
+      "default": "Não precisas de experiência. Se sabes fazer um X, sabes bordar isto."
+    },
+    {
+      "type": "text",
+      "id": "t1",
+      "label": "Passo 1",
+      "default": "Escolhe o teu kit"
+    },
+    {
+      "type": "textarea",
+      "id": "p1",
+      "label": "Texto 1",
+      "default": "Escolhe um dos nossos desenhos, uma frase tua ou um desenho teu, duas formas, três tamanhos (85, 100 e 125 mm) e nove cores de plástico, que podes misturar na tampa e na base."
+    },
+    {
+      "type": "text",
+      "id": "t2",
+      "label": "Passo 2",
+      "default": "Borda ao teu ritmo"
+    },
+    {
+      "type": "textarea",
+      "id": "p2",
+      "label": "Texto 2",
+      "default": "A tampa só tem furos onde há pontos e o esquema diz-te que cor vai em cada um. A cor da caixa faz de fundo; se quiseres, o fundo bordado é um extra. A caixa pequena faz-se numa tarde."
+    },
+    {
+      "type": "text",
+      "id": "t3",
+      "label": "Passo 3",
+      "default": "Fecha e oferece"
+    },
+    {
+      "type": "textarea",
+      "id": "p3",
+      "label": "Texto 3",
+      "default": "A contra-tampa encaixa por dentro e esconde as costas do bordado. Fica uma caixa bonita para joias, chaves ou doces."
+    },
+    {
+      "type": "header",
+      "content": "Faixa do Pack Duo"
+    },
+    {
+      "type": "text",
+      "id": "duo_titulo",
+      "label": "Título (vazio para esconder)",
+      "default": "Pack Duo: 2 kits por 26,90 €"
+    },
+    {
+      "type": "text",
+      "id": "duo_texto",
+      "label": "Texto",
+      "default": "Um para ti e outro para oferecer. Com desconto em cada par de kits."
+    },
+    {
+      "type": "text",
+      "id": "duo_botao",
+      "label": "Botão",
+      "default": "Escolher dois"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Como funciona"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,15 @@
+{%- assign so = '' -%}
+{%- unless collection.handle == 'all' -%}
+  {%- for p in collection.products -%}{%- for t in p.tags -%}{%- assign tl = t | downcase | strip -%}{%- if tl contains 'modelo:' -%}{%- assign m = tl | remove: 'modelo:' | strip -%}{%- assign so = so | append: m | append: ',' -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+{%- endunless -%}
+<section id="kits"><div class="wrap">
+  <div class="shead"><div><h1 style="margin:0;font-size:clamp(30px,4vw,44px)">{{ collection.title | escape }}</h1>{%- if collection.description != blank -%}<div class="rte">{{ collection.description }}</div>{%- endif -%}</div><div class="chips" id="filtros"></div></div>
+  <div class="grid" id="grade" data-so="{{ so | escape }}"></div>
+</div></section>
+
+{% schema %}
+{
+  "name": "Coleção",
+  "settings": []
+}
+{% endschema %}

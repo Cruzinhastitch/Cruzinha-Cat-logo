@@ -1,0 +1,8 @@
+<div class="wrap narrow pagina"><h1>{{ article.title | escape }}</h1><p class="hint">{{ article.published_at | date: '%d/%m/%Y' }}</p><div class="rte">{{ article.content }}</div></div>
+
+{% schema %}
+{
+  "name": "Artigo",
+  "settings": []
+}
+{% endschema %}

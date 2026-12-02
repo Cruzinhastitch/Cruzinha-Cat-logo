@@ -1,0 +1,24 @@
+<header><div class="wrap bar">
+  <a class="logo" href="{{ routes.root_url }}">{% render 'cz-logo' %}{{ section.settings.nome | default: shop.name | escape }}</a>
+  <nav><a href="{{ routes.root_url }}#colecoes">Coleções</a><a href="{{ routes.root_url }}#kits">Kits</a><a href="{{ routes.root_url }}#vales">Vales</a><a href="{{ routes.root_url }}#como">Como funciona</a><a href="{{ routes.root_url }}#perguntas">Perguntas</a></nav>
+{%- assign cz_ig = settings.instagram | default: 'cruzinha.pt' | remove: '@' | strip -%}
+  {%- if settings.modo_catalogo -%}
+  <a class="cartbtn" href="https://ig.me/m/{{ cz_ig }}" target="_blank" rel="noopener" aria-label="Encomendar por mensagem no Instagram">Encomendar</a>
+  {%- else -%}
+  <a class="cartbtn" id="abrirCarrinho" href="{{ routes.cart_url }}" data-abrir-carrinho aria-label="Abrir o carrinho">Carrinho <b id="nCart">{{ cart.item_count }}</b></a>
+  {%- endif -%}
+</div></header>
+
+{% schema %}
+{
+  "name": "Cabeçalho",
+  "settings": [
+    {
+      "type": "text",
+      "id": "nome",
+      "label": "Nome da loja",
+      "default": "Cruzinha"
+    }
+  ]
+}
+{% endschema %}

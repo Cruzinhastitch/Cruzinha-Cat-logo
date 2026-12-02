@@ -1,0 +1,10 @@
+<div class="wrap narrow pagina"><h1>Coleções</h1><ul class="listagem">
+{%- for c in collections -%}{%- if c.handle != 'frontpage' -%}<li><a href="{{ c.url }}">{{ c.title | escape }}</a></li>{%- endif -%}{%- endfor -%}
+</ul></div>
+
+{% schema %}
+{
+  "name": "Lista de coleções",
+  "settings": []
+}
+{% endschema %}

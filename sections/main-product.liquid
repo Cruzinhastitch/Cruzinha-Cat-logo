@@ -1,0 +1,43 @@
+{%- assign modelo = '' -%}
+{%- for t in product.tags -%}{%- assign tl = t | downcase | strip -%}{%- if tl contains 'modelo:' -%}{%- assign modelo = tl | remove: 'modelo:' | strip -%}{%- endif -%}{%- endfor -%}
+{%- assign v0 = product.selected_or_first_available_variant -%}
+{%- if modelo != blank -%}
+<div class="wrap pwrap">
+  {%- assign preco = product.price_min | money -%}
+  {% render 'cz-ficha', inline: true, modelo: modelo, titulo: product.title, preco: preco %}
+  {%- if product.description != blank -%}<div class="pdesc rte">{{ product.description }}</div>{%- endif -%}
+</div>
+{%- else -%}
+<div class="wrap pfallback">
+  <div>{%- if product.featured_image -%}{{ product.featured_image | image_url: width: 900 | image_tag: loading: 'eager', alt: product.title }}{%- else -%}<div class="vcard" aria-hidden="true"><span class="vlogo">{{ shop.name | escape }}</span><b>{{ v0.price | money_without_trailing_zeros }}</b><span>{{ product.title | escape }}</span></div>{%- endif -%}</div>
+  <div>
+    <h1 style="margin:0">{{ product.title | escape }}</h1>
+    <div class="price" style="font-size:28px;margin:6px 0 12px">{{ v0.price | money }}</div>
+    {%- if settings.modo_catalogo -%}
+    {%- assign cz_ig = settings.instagram | default: 'cruzinha.pt' | remove: '@' | strip -%}
+    <a class="cta" style="margin-top:12px;display:inline-flex;text-decoration:none" href="https://ig.me/m/{{ cz_ig }}" target="_blank" rel="noopener">{{ settings.texto_encomendar | default: 'Encomendar por mensagem' | escape }}</a>
+    <p class="hint" style="margin-top:8px">Abre o Direct do Instagram: diz-nos qual é o produto e a opção que queres.</p>
+    {%- else -%}
+    {%- form 'product', product -%}
+      {%- if product.has_only_default_variant -%}<input type="hidden" name="id" value="{{ v0.id }}">
+      {%- else -%}<label class="lab" for="pVar">Opção</label><select class="inp" id="pVar" name="id">{%- for v in product.variants -%}<option value="{{ v.id }}" {% unless v.available %}disabled{% endunless %} {% if v.id == v0.id %}selected{% endif %}>{{ v.title | escape }} · {{ v.price | money }}</option>{%- endfor -%}</select>{%- endif -%}
+      {%- if product.gift_card? -%}
+        <div class="fld"><label for="gcPara">Para</label><input class="inp" id="gcPara" name="properties[Recipient name]" placeholder="Nome de quem recebe"></div>
+        <div class="fld"><label for="gcEmail">Email de quem recebe (opcional)</label><input class="inp" id="gcEmail" type="email" name="properties[Recipient email]"></div>
+        <div class="fld"><label for="gcMsg">Mensagem (opcional)</label><input class="inp" id="gcMsg" name="properties[Message]" maxlength="200"></div>
+        <input type="hidden" name="properties[__shopify_send_gift_card_to_recipient]" value="on">
+      {%- endif -%}
+      <button class="cta" type="submit" style="margin-top:12px" {% unless v0.available %}disabled{% endunless %}>{% if v0.available %}Juntar ao carrinho{% else %}Esgotado{% endif %}</button>
+    {%- endform -%}
+    {%- endif -%}
+    <div class="rte" style="margin-top:16px">{{ product.description }}</div>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Produto",
+  "settings": []
+}
+{% endschema %}

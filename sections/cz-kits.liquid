@@ -1,0 +1,29 @@
+<section id="kits"><div class="wrap">
+  <div class="shead"><div><h2>{{ section.settings.titulo | escape }}</h2><p>{{ section.settings.sub | escape }}</p></div><div class="chips" id="filtros"></div></div>
+  <div class="grid" id="grade"></div>
+</div></section>
+
+{% schema %}
+{
+  "name": "Kits",
+  "settings": [
+    {
+      "type": "text",
+      "id": "titulo",
+      "label": "Título",
+      "default": "Os nossos kits"
+    },
+    {
+      "type": "text",
+      "id": "sub",
+      "label": "Subtítulo",
+      "default": "Escolhe o desenho; a forma e a cor da caixa escolhes a seguir."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kits"
+    }
+  ]
+}
+{% endschema %}

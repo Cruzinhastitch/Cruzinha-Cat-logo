@@ -1,0 +1,13 @@
+<div class="wrap narrow pagina"><h1>{{ blog.title | escape }}</h1>
+{%- paginate blog.articles by 12 -%}
+<ul class="listagem">{%- for a in blog.articles -%}<li><a href="{{ a.url }}">{{ a.title | escape }}</a></li>{%- endfor -%}</ul>
+{{ paginate | default_pagination }}
+{%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Blogue",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,30 @@
+<section id="vales"><div class="wrap"><div class="valebox">
+  <div class="vcard" aria-hidden="true"><span class="vlogo">{{ shop.name | escape }}</span><b id="vValor">25 €</b><span>Vale-oferta</span></div>
+  <div>
+    <h2 style="margin:0 0 6px;font-size:clamp(28px,3vw,38px)">Vale-oferta</h2>
+    <p style="margin:0 0 4px;color:var(--soft)">Não sabes qual escolher? Oferece um vale e a pessoa escolhe o kit, o tamanho e as cores. O vale segue por email, sem portes: para ti ou diretamente para quem o recebe.</p>
+    <div class="lab">Valor</div><div class="opt" id="vVal"></div>
+    <div class="two" style="margin-top:12px"><div class="fld"><label for="vPara">Para</label><input class="inp" id="vPara" placeholder="Nome de quem recebe" autocomplete="off"></div><div class="fld"><label for="vEmail">Email de quem recebe (opcional)</label><input class="inp" id="vEmail" type="email" placeholder="Se ficar vazio, o vale vai para ti" autocomplete="off"></div></div>
+    <div class="fld"><label for="vMsg">Mensagem (opcional)</label><input class="inp" id="vMsg" maxlength="200" placeholder="Para bordares nas férias!"></div>
+    <p class="err" id="vErro"></p>
+    <button class="cta" id="vJuntar">{% if settings.modo_catalogo %}Pedir vale por mensagem{% else %}Juntar vale ao carrinho{% endif %}</button>
+  </div>
+</div></div></section>
+
+
+{% schema %}
+{
+  "name": "Vale-oferta",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Os valores vêm do produto de vale-oferta (cartão de oferta) escolhido nas definições do tema."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Vale-oferta"
+    }
+  ]
+}
+{% endschema %}

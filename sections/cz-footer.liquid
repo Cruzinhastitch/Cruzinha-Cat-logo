@@ -1,0 +1,33 @@
+<footer><div class="wrap fgrid">
+  <div><span class="logo">{% render 'cz-logo' %}{{ section.settings.nome | default: shop.name | escape }}</span><p style="margin:6px 0 0;max-width:40ch">{{ section.settings.texto | escape }}</p></div>
+  <div><b style="color:#fff">Ajuda</b><br>
+    {%- for policy in shop.policies -%}<a href="{{ policy.url }}">{{ policy.title | escape }}</a><br>{%- endfor -%}
+    <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de reclamações eletrónico</a></div>
+  <div style="max-width:44ch"><b style="color:#fff">Contactos</b><br>{{ section.settings.contactos }}</div>
+</div></footer>
+
+{% schema %}
+{
+  "name": "Rodapé",
+  "settings": [
+    {
+      "type": "text",
+      "id": "nome",
+      "label": "Nome",
+      "default": "Cruzinha"
+    },
+    {
+      "type": "text",
+      "id": "texto",
+      "label": "Frase",
+      "default": "Kits de ponto de cruz em caixas impressas em 3D, feitos em Portugal."
+    },
+    {
+      "type": "richtext",
+      "id": "contactos",
+      "label": "Contactos",
+      "default": "<p>Escreve-nos para ola@exemplo.pt</p>"
+    }
+  ]
+}
+{% endschema %}

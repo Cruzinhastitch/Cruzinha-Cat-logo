@@ -1,0 +1,94 @@
+<div class="hero" id="topo"><div class="wrap hgrid">
+  <div>
+    {%- if section.settings.kicker != blank -%}<span class="kicker">{{ section.settings.kicker | escape }}</span>{%- endif -%}
+    <h1>{{ section.settings.titulo | escape }} <em>{{ section.settings.destaque | escape }}</em></h1>
+    <p>{{ section.settings.texto | escape }}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="cta" href="#kits"><span>Ver os <span data-n-desenhos></span> desenhos</span></a><a class="cta ghost" href="#como">Como funciona</a></div>
+  </div>
+  <div class="shelf" aria-hidden="true">
+    <canvas data-hero="{{ section.settings.m1 | escape }}" data-cor="{{ section.settings.c1 }}"></canvas>
+    <canvas class="c2" data-hero="{{ section.settings.m2 | escape }}" data-cor="{{ section.settings.c2 }}"></canvas>
+    <canvas data-hero="{{ section.settings.m3 | escape }}" data-cor="{{ section.settings.c3 }}"></canvas>
+  </div>
+</div></div>
+
+{% schema %}
+{
+  "name": "Montra principal",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Etiqueta",
+      "default": "Edição de Natal"
+    },
+    {
+      "type": "text",
+      "id": "titulo",
+      "label": "Título",
+      "default": "Borda a tua caixa."
+    },
+    {
+      "type": "text",
+      "id": "destaque",
+      "label": "Título (parte amarela)",
+      "default": "Guarda-a para sempre."
+    },
+    {
+      "type": "textarea",
+      "id": "texto",
+      "label": "Texto",
+      "default": "Kits de ponto de cruz em caixas impressas em 3D. A tampa já vem furada, os fios Anchor vêm cortados à medida e o esquema é a cores. Ideal para principiantes e para oferecer."
+    },
+    {
+      "type": "header",
+      "content": "As três caixas da montra"
+    },
+    {
+      "type": "paragraph",
+      "content": "Escreve o código do desenho (por exemplo painatal, apaixonado, azulejoflor, eletrico, lua)."
+    },
+    {
+      "type": "text",
+      "id": "m1",
+      "label": "Caixa da esquerda",
+      "default": "painatal"
+    },
+    {
+      "type": "color",
+      "id": "c1",
+      "label": "Cor",
+      "default": "#5c6b45"
+    },
+    {
+      "type": "text",
+      "id": "m2",
+      "label": "Caixa do meio",
+      "default": "apaixonado"
+    },
+    {
+      "type": "color",
+      "id": "c2",
+      "label": "Cor",
+      "default": "#1f3a5f"
+    },
+    {
+      "type": "text",
+      "id": "m3",
+      "label": "Caixa da direita",
+      "default": "azulejoflor"
+    },
+    {
+      "type": "color",
+      "id": "c3",
+      "label": "Cor",
+      "default": "#f5f3ec"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Montra principal"
+    }
+  ]
+}
+{% endschema %}

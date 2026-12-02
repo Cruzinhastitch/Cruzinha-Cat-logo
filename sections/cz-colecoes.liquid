@@ -1,0 +1,74 @@
+<section id="colecoes" style="padding-bottom:0"><div class="wrap">
+  <div class="shead"><div><h2>{{ section.settings.titulo | escape }}</h2><p>{{ section.settings.sub | escape }}</p></div></div>
+  <div class="cols" id="cols"></div>
+</div></section>
+<script>
+window.CZ_COLS = [
+{%- for block in section.blocks -%}
+  {"nome":{{ block.settings.nome | json }},"tag":{{ block.settings.tag | default: block.settings.nome | json }},"data":{{ block.settings.data | json }},"cor":{{ block.settings.cor | json }},"fundo":{{ block.settings.fundo | json }}}{%- unless forloop.last -%},{%- endunless -%}
+{%- endfor -%}
+];
+</script>
+
+{% schema %}
+{
+  "name": "Coleções",
+  "settings": [
+    {
+      "type": "text",
+      "id": "titulo",
+      "label": "Título",
+      "default": "Coleções"
+    },
+    {
+      "type": "text",
+      "id": "sub",
+      "label": "Subtítulo",
+      "default": "Portugal o ano todo, e um presente para cada data especial."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "colecao",
+      "name": "Coleção",
+      "settings": [
+        {
+          "type": "text",
+          "id": "nome",
+          "label": "Nome",
+          "default": "Natal"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Etiqueta dos produtos",
+          "info": "Os kits com esta etiqueta entram na coleção. Se ficar vazio, usa o nome."
+        },
+        {
+          "type": "text",
+          "id": "data",
+          "label": "Data",
+          "default": "Até 24 de dezembro"
+        },
+        {
+          "type": "color",
+          "id": "cor",
+          "label": "Cor do texto",
+          "default": "#c72b3b"
+        },
+        {
+          "type": "color",
+          "id": "fundo",
+          "label": "Cor do fundo",
+          "default": "#14223f"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Coleções"
+    }
+  ]
+}
+{% endschema %}

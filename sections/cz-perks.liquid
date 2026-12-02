@@ -1,0 +1,60 @@
+<div class="wrap"><div class="perks">
+  {%- for block in section.blocks -%}
+  <div class="perk" {{ block.shopify_attributes }}>{% render 'cz-icone', icone: block.settings.icone %}{{ block.settings.texto | escape }}</div>
+  {%- endfor -%}
+</div></div>
+
+{% schema %}
+{
+  "name": "Garantias",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "perk",
+      "name": "Garantia",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icone",
+          "label": "Ícone",
+          "options": [
+            {
+              "value": "check",
+              "label": "Visto"
+            },
+            {
+              "value": "cruz",
+              "label": "Ponto de cruz"
+            },
+            {
+              "value": "mais",
+              "label": "Mais"
+            },
+            {
+              "value": "carta",
+              "label": "Carta"
+            }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "text",
+          "id": "texto",
+          "label": "Texto",
+          "default": "Tudo incluído"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Garantias",
+      "blocks": [
+        {
+          "type": "perk"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

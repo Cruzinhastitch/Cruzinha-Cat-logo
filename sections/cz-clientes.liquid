@@ -1,0 +1,61 @@
+<section id="clientes"><div class="wrap">
+  <div class="shead"><div><h2>{{ section.settings.titulo | escape }}</h2><p>{{ section.settings.sub | escape }}</p></div></div>
+  <div class="ugc" id="ugc">
+  {%- if section.blocks.size == 0 -%}
+    <div class="ugcvazio"><span>📷</span><p><b>Ainda estamos à espera das primeiras fotografias.</b><br>Borda a tua caixa, tira uma foto e publica com <b>{{ section.settings.hashtag | escape }}</b>. As que nos enviares aparecem aqui.</p></div>
+  {%- else -%}
+    {%- for block in section.blocks -%}
+    <figure {{ block.shopify_attributes }}>{%- if block.settings.foto != blank -%}{{ block.settings.foto | image_url: width: 600 | image_tag: loading: 'lazy', alt: block.settings.nome }}{%- endif -%}<figcaption>{{ block.settings.nome | escape }}</figcaption></figure>
+    {%- endfor -%}
+  {%- endif -%}
+  </div>
+</div></section>
+
+{% schema %}
+{
+  "name": "Bordados dos clientes",
+  "settings": [
+    {
+      "type": "text",
+      "id": "titulo",
+      "label": "Título",
+      "default": "Bordados dos clientes"
+    },
+    {
+      "type": "text",
+      "id": "sub",
+      "label": "Subtítulo",
+      "default": "As vossas caixas, bordadas em casa."
+    },
+    {
+      "type": "text",
+      "id": "hashtag",
+      "label": "Hashtag",
+      "default": "#cruzinha"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "foto",
+      "name": "Fotografia",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "foto",
+          "label": "Fotografia"
+        },
+        {
+          "type": "text",
+          "id": "nome",
+          "label": "Nome ou legenda"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bordados dos clientes"
+    }
+  ]
+}
+{% endschema %}
