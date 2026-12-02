@@ -22,8 +22,34 @@ const CAT=!!CZ.catalogo,IG=String(CZ.ig||"cruzinha.pt").replace(/^@/,"").trim(),
 const semHtml=s=>{const d=document.createElement("textarea");d.innerHTML=String(s).replace(/<[^>]*>/g,"");return d.value};
 async function copiar(txt){try{await navigator.clipboard.writeText(txt);return true}catch(e){}
  try{const a=document.createElement("textarea");a.value=txt;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();return ok}catch(e){return false}}
-async function pedirDirect(txt){const ok=await copiar(txt);window.open("https://ig.me/m/"+encodeURIComponent(IG),"_blank","noopener");
- toast(ok?"Resumo copiado: cola-o na conversa do Instagram":"Abre a conversa e diz-nos o kit e as opções que escolheste")}
+/* pop-up do pedido: copia o resumo e só abre o Direct quando a pessoa carrega no link */
+function modalPedido(){let m=document.getElementById("pedido");if(m)return m;
+ m=document.createElement("div");m.className="pmodal";m.id="pedido";m.hidden=true;m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-labelledby","pedTit");
+ m.innerHTML=`<div class="pbox" style="padding:22px;text-align:center">
+  <p style="font-size:40px;margin:0">✅</p>
+  <h2 id="pedTit" style="margin:4px 0 8px;font-size:24px"></h2>
+  <p id="pedInfo" style="margin:0 0 12px"></p>
+  <pre id="pedTxt" style="text-align:left;white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 14px;font:600 14px/1.45 Nunito,system-ui,sans-serif;user-select:all;-webkit-user-select:all;max-height:30vh;overflow:auto"></pre>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+   <a class="cta" id="pedAbrir" target="_blank" rel="noopener">Abrir o Direct do Instagram</a>
+   <button class="chip" id="pedCopiar">Copiar outra vez</button>
+   <button class="chip" id="pedFechar">Fechar</button>
+  </div>
+  <p class="hint" style="margin:12px 0 0">No Direct, carrega sem largar na caixa de mensagem e escolhe «Colar».</p>
+ </div>`;
+ document.body.appendChild(m);
+ const fechaP=()=>{m.hidden=true};
+ m.addEventListener("click",e=>{if(e.target===m)fechaP()});
+ m.querySelector("#pedFechar").onclick=fechaP;
+ m.querySelector("#pedAbrir").addEventListener("click",()=>setTimeout(fechaP,300));
+ m.querySelector("#pedCopiar").onclick=async()=>{const ok=await copiar(m.querySelector("#pedTxt").textContent);toast(ok?"Copiado outra vez":"Seleciona o texto e copia-o à mão")};
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")fechaP()});
+ return m}
+async function pedirDirect(txt){const ok=await copiar(txt),m=modalPedido();
+ m.querySelector("#pedTit").textContent=ok?"Pedido copiado!":"Copia o teu pedido";
+ m.querySelector("#pedInfo").textContent=ok?"O resumo do teu pedido já está copiado. Abre o Direct do Instagram e cola-o na conversa.":"Não conseguimos copiar sozinhos: seleciona o texto abaixo, copia-o e cola-o no Direct do Instagram.";
+ m.querySelector("#pedTxt").textContent=txt;m.querySelector("#pedAbrir").href="https://ig.me/m/"+encodeURIComponent(IG);
+ m.hidden=false;m.querySelector("#pedAbrir").focus()}
 
 /* produtos da Shopify: cada produto tem a etiqueta modelo:<id> e variantes Tipo / Forma / Tamanho */
 const PROD={};let VALE=null;
@@ -370,5 +396,6 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){fechar();const p=$(
 faixa();hero();colecoes();montra();ligarMontra();ligarVale();ligarCarrinho();
 if($("ficha")){ligarFicha();ligarPartilha();const fi=$("ficha");if(fi.classList.contains("inline")){const m=fi.dataset.modelo;if(PROD[m])abrirFicha(m)}}
 if(!CAT){conta();lerCarrinho()}
+if(CAT)document.querySelectorAll('header a.cartbtn[href*="ig.me"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();pedirDirect("Olá! Gostava de encomendar um kit Cruzinha.")}));
 window.CZloja={abrirFicha,abrirCarrinho,lerCarrinho,desenha,mod,PADRAO,amostra};
 })();
