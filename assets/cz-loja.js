@@ -218,7 +218,7 @@ function ficha(){ajusta();if(!fundoOK(F))F.fundo=false;const m=mod(F.id),G=grelh
   :[F.fundo?"Caixa impressa em 3D, com a tampa toda furada para o fundo":"Caixa impressa em 3D, com furos só onde há pontos",`Fios Anchor cortados à medida (${nc} cores)`,"Contra-tampa que encaixa por dentro e esconde as costas","Agulha de ponta romba, esquema a cores e guia"]).map(t=>`<li>${t}</li>`).join("");
  $("fAviso").textContent=m.min&&G.n<m.min?"Este desenho tem muito detalhe; fica melhor na caixa maior.":"";
  $("fQtd").textContent=F.qtd;document.querySelectorAll("#fVista button").forEach(b=>b.classList.toggle("on",b.dataset.v===F.vista));
- if(F.vista==="esquema"){const leg=desenhaEsquema($("fCanvas"),m,F.forma,F.letra,460,F.tam,dadosF());$("fLeg").innerHTML=leg.map(([k,s])=>`<span><i style="background:${BY[k][2]};color:${lum(rgb(BY[k][2]))<140?"#fff":"#000"}">${s}</i>Anchor ${anc(k)}</span>`).join("");$("fLeg").hidden=false}
+ if(F.vista==="esquema"&&CZ.verEsquema){const leg=desenhaEsquema($("fCanvas"),m,F.forma,F.letra,460,F.tam,dadosF());$("fLeg").innerHTML=leg.map(([k,s])=>`<span><i style="background:${BY[k][2]};color:${lum(rgb(BY[k][2]))<140?"#fff":"#000"}">${s}</i>Anchor ${anc(k)}</span>`).join("");$("fLeg").hidden=false}
  else{desenha($("fCanvas"),m,F.forma,F.cor,F.letra,pxF(),F.tam,F.base,dadosF());$("fLeg").hidden=true}
  aplicaZoom();
  const ok=v&&v.a;$("fJuntar").disabled=!ok;if(CAT){$("fJuntar").disabled=!v;$("fJuntar").textContent=v?TXT_ENC:"Indisponível"}else $("fJuntar").textContent=!v?"Indisponível":ok?"Juntar ao carrinho":"Esgotado";
