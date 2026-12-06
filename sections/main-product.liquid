@@ -1,7 +1,14 @@
 {%- assign modelo = '' -%}
 {%- for t in product.tags -%}{%- assign tl = t | downcase | strip -%}{%- if tl contains 'modelo:' -%}{%- assign modelo = tl | remove: 'modelo:' | strip -%}{%- endif -%}{%- endfor -%}
 {%- assign v0 = product.selected_or_first_available_variant -%}
-{%- if modelo != blank -%}
+{%- assign cz_ret = settings.desenhos_retirados | default: '' | downcase | remove: ' ' | split: ',' -%}
+{%- if modelo != blank and cz_ret contains modelo -%}
+<div class="wrap pfallback" style="display:block;text-align:center;padding:60px 0">
+  <h1 style="margin:0">{{ product.title | escape }}</h1>
+  <p class="hint" style="font-size:17px;margin:12px 0 20px">Este desenho já não está disponível. Vê os outros kits da Cruzinha.</p>
+  <a class="cta" style="display:inline-flex;text-decoration:none" href="{{ routes.root_url }}#kits">Ver os kits</a>
+</div>
+{%- elsif modelo != blank -%}
 <div class="wrap pwrap">
   {%- assign preco = product.price_min | money -%}
   {% render 'cz-ficha', inline: true, modelo: modelo, titulo: product.title, preco: preco %}

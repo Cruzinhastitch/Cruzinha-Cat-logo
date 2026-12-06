@@ -28,6 +28,13 @@
         "id": "texto_encomendar",
         "label": "Texto do botão",
         "default": "Encomendar por mensagem"
+      },
+      {
+        "type": "text",
+        "id": "desenhos_retirados",
+        "label": "Desenhos retirados da loja",
+        "info": "Ids separados por vírgulas. Para voltar a mostrar um desenho, tira-o daqui.",
+        "default": "floco,pastelnata,gato,lingua,piscadela,bengala,arvorepastel,inicial"
       }
     ]
   },
@@ -58,6 +65,18 @@
         "type": "image_picker",
         "id": "favicon",
         "label": "Ícone do separador (favicon)"
+      }
+    ]
+  },
+  {
+    "name": "Natal",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "natal",
+        "label": "Decoração de Natal (neve e luzes)",
+        "info": "Só aparece de 20 de novembro a 6 de janeiro.",
+        "default": true
       }
     ]
   }

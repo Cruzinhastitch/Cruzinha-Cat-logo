@@ -130,7 +130,7 @@
           "type": "pergunta",
           "settings": {
             "pergunta": "O que vem dentro do kit?",
-            "resposta": "<p>A caixa impressa em 3D (base, tampa furada e contra-tampa), os fios Anchor das cores do desenho já cortados à medida, uma agulha de ponta romba e o esquema a cores com instruções.</p>"
+            "resposta": "<p>A caixa impressa em 3D (base, tampa furada e contra-tampa), os fios Anchor das cores do desenho já cortados à medida e enrolados em bobines, uma agulha de ponta romba, o folheto com o esquema a cores e as instruções, e uma tirinha de papel para enfiar a linha na agulha.</p>"
           }
         },
         "q2": {
@@ -151,7 +151,7 @@
           "type": "pergunta",
           "settings": {
             "pergunta": "Que tamanhos há?",
-            "resposta": "<p>Três tamanhos, redondos ou quadrados: 85, 100 e 125 mm, todos com 5 cm de altura. A de 85 mm faz-se numa tarde; a de 125 mm é um projeto para vários serões.</p>"
+            "resposta": "<p>Três tamanhos, redondos ou quadrados: 85, 100 e 125 mm. A altura escolhe-se: 3 cm (incluída), 5 cm ou 7 cm. A de 85 mm faz-se numa tarde; a de 125 mm é um projeto para vários serões.</p>"
           }
         },
         "q5": {
@@ -172,7 +172,7 @@
           "type": "pergunta",
           "settings": {
             "pergunta": "Posso personalizar?",
-            "resposta": "<p>Sim. O kit Inicial leva uma ou duas letras à tua escolha, e em todos os kits escolhes a forma, o tamanho e a cor da caixa. A tampa e a base podem ter cores diferentes, à escolha entre treze: branco marfim, branco osso, preto carvão, azul escuro, azul gelo, verde escuro, verde relva, verde maçã, bege, chocolate, amarelo limão, laranja tangerina e lilás.</p>"
+            "resposta": "<p>Sim. Em todos os kits escolhes a forma, o tamanho, a altura e a cor da caixa. A tampa e a base podem ter cores diferentes, à escolha entre treze: branco marfim, branco osso, preto carvão, azul escuro, azul gelo, verde escuro, verde relva, verde maçã, bege, chocolate, amarelo limão, laranja tangerina e lilás. Para algo só teu, há «A tua frase» e «Desenha a tua».</p>"
           }
         },
         "q8": {

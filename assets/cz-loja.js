@@ -53,7 +53,8 @@ async function pedirDirect(txt){const ok=await copiar(txt),m=modalPedido();
 
 /* produtos da Shopify: cada produto tem a etiqueta modelo:<id> e variantes Tipo / Forma / Tamanho */
 const PROD={};let VALE=null;
-for(const p of CZ.produtos||[]){if(p.g){VALE=VALE||p;continue}const m=p.m;if(!m||!mod(m))continue;
+const RETIRADOS=new Set((CZ.retirados||[]).map(t=>String(t).trim().toLowerCase()).filter(Boolean));
+for(const p of CZ.produtos||[]){if(p.g){VALE=VALE||p;continue}const m=p.m;if(!m||!mod(m)||RETIRADOS.has(m))continue;
  PROD[m]={h:p.h,t:p.t,u:p.u,tags:(p.tags||[]).map(t=>t.toLowerCase()),v:(p.v||[]).map(v=>({id:v.id,tipo:TIPO_DE[String(v.o[0]||"").trim().toLowerCase()]||"outro",forma:/quad/i.test(v.o[1]||"")?"quadrada":"redonda",tam:parseInt(v.o[2])||85,alt:altDe(v.o[2]),p:v.p/100,a:v.a!==false}))}}
 if(CZ.vale&&CZ.vale.v&&CZ.vale.v.length)VALE=CZ.vale;
 const KITS=[...ORDEM.filter(id=>PROD[id]),...Object.keys(PROD).filter(id=>!ORDEM.includes(id))];
@@ -113,16 +114,41 @@ function desenha(c,m,forma,cor,letra,px,tam=85,corBase,d){corBase=corBase||cor;c
  c._t={cx,cy,s,P};x.clearRect(0,0,c.width,c.height);
  x.fillStyle="rgba(0,0,0,.30)";x.beginPath();x.ellipse(cx,cy+P.ext[1]*s/2+dep+S*0.012,ext*s*0.47,S*0.03,0,0,7);x.fill();
  for(let d=dep;d>0;d-=1){path(P.out,d);x.fillStyle=shB(lum(RB)<60?1.25:0.72);x.fill()}
+ try{relevoLateral(x,P,cx,cy,s,dep,corBase)}catch(e){}
  path(P.out,dep*0.2);x.fillStyle=sh(lum(R)<60?1.6:0.55);x.fill();
  for(let d=dep*0.17;d>0;d-=1){path(P.out,d);x.fillStyle=sh(lum(R)<60?1.3:0.78);x.fill()}
+ try{relevoLateral(x,P,cx,cy,s,dep,cor,0,dep*0.2)}catch(e){}
  path(P.out,0);x.fillStyle=cor;x.fill();
  const cell=P.o.passo*s,hh=cell*0.2,dark=lum(R)<110;x.fillStyle=dark?sh(0.5):sh(0.66);
  const pp=(a,b)=>[cx+a*s,cy-b*s];
  const FH=furosDe(P,G.g).h;for(let j=0;j<P.ny;j++)for(let i=0;i<P.nx;i++)if(FH[j*P.nx+i]){const [a,b]=pp(P.X(i),P.Y(j));x.fillRect(a-hh,b-hh,2*hh,2*hh)}
- x.lineCap="round";
+ x.lineCap="round";const GR=d&&d.grelha;
  for(let r=0;r<G.H;r++)for(let k=0;k<G.W;k++){const v=G.g[r*G.W+k];if(!v)continue;const col=BY[v][2],dk=rgb(col).map(t=>Math.round(t*0.7)),jt=P.ny-1-r;
   const [ax,ay]=pp(P.X(k),P.Y(jt)),[bx,by]=pp(P.X(k+1),P.Y(jt-1)),i0=(bx-ax)*0.1,x0=ax+i0,y0=ay+i0,x1=bx-i0,y1=by-i0;
-  for(const [w,st] of [[cell*0.4,`rgb(${dk})`],[cell*0.29,col]]){x.lineWidth=w;x.strokeStyle=st;x.beginPath();x.moveTo(x0,y1);x.lineTo(x1,y0);x.stroke();x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke()}}}
+  for(const [w,st] of [[cell*0.4,`rgb(${dk})`],[cell*0.29,col]]){x.lineWidth=w;x.strokeStyle=st;x.beginPath();x.moveTo(x0,y1);x.lineTo(x1,y0);x.stroke();x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke()}}
+ if(GR)grelhaDesenho(x,P,pp,dark)}
+/* "Desenha a tua": quadrícula visível, com linha grossa de 5 em 5 (contada a partir do centro, como no esquema) */
+function grelhaDesenho(x,P,pp,dark){const W=P.W,H=P.H,ok=(r,k)=>r>=0&&k>=0&&r<H&&k<W&&P.cell[r*W+k],c0=Math.floor(W/2),r0=Math.floor(H/2);
+ const fino=dark?"rgba(255,255,255,.30)":"rgba(20,34,63,.22)",grosso=dark?"rgba(255,255,255,.75)":"rgba(20,34,63,.60)";
+ const lin=(a,b,c,e,g)=>{const [x1,y1]=pp(a,b),[x2,y2]=pp(c,e);x.strokeStyle=g?grosso:fino;x.lineWidth=g?Math.max(1.6,Math.abs(x2-x1+y2-y1)*0.07):1;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke()};
+ x.lineCap="butt";
+ for(let r=0;r<H;r++)for(let k=0;k<=W;k++){if(!ok(r,k)&&!ok(r,k-1))continue;const jt=P.ny-1-r;lin(P.X(k),P.Y(jt),P.X(k),P.Y(jt-1),(k-c0)%5===0)}
+ for(let r=0;r<=H;r++)for(let k=0;k<W;k++){if(!ok(r,k)&&!ok(r-1,k))continue;const jt=P.ny-1-r;lin(P.X(k),P.Y(jt),P.X(k+1),P.Y(jt),(r-r0)%5===0)}}
+/* relevo das laterais: riscas diagonais cruzadas (39°, 48 em cada sentido), como nas caixas impressas */
+function relevoLateral(x,P,cx,cy,s,dep,cor,ya,yb){ya=ya||0;yb=yb??dep;const out=P.out,n=out.length,cv=x.canvas;
+ const xs=out.map(p=>p[0]),x0=Math.min(...xs),x1=Math.max(...xs),N=Math.max(40,Math.round((x1-x0)*s));
+ const low=new Float64Array(N+1);for(let i=0;i<=N;i++){const a=x0+(x1-x0)*i/N;let yb=-1e9;for(let j=0;j<n;j++){const [ax,ay]=out[j],[bx,by]=out[(j+1)%n];if((ax-a)*(bx-a)>0||ax===bx)continue;const t=(a-ax)/(bx-ax),y=ay+t*(by-ay);if(-y>yb)yb=-y}low[i]=yb}
+ const arc=new Float64Array(N+1);let mid=Math.round(N/2);for(let i=mid+1;i<=N;i++){const dx=(x1-x0)/N,dy=low[i]-low[i-1];arc[i]=arc[i-1]+Math.min(Math.hypot(dx,dy),dx*6)}for(let i=mid-1;i>=0;i--){const dx=(x1-x0)/N,dy=low[i]-low[i+1];arc[i]=arc[i+1]-Math.min(Math.hypot(dx,dy),dx*6)}
+ let per=0;for(let j=0;j<n;j++){const [ax,ay]=out[j],[bx,by]=out[(j+1)%n];per+=Math.hypot(bx-ax,by-ay)}
+ const pitch=per/48,tg=Math.tan(39*Math.PI/180),ca=Math.cos(39*Math.PI/180),Hmm=30,X0=Math.max(0,Math.floor(cx+x0*s)),X1=Math.min(cv.width-1,Math.ceil(cx+x1*s));
+ const Y0=Math.max(0,Math.floor(cy+Math.min(...low)*s)),Y1=Math.min(cv.height-1,Math.ceil(cy+Math.max(...low)*s+dep+1));if(X1<=X0||Y1<=Y0)return;
+ const img=x.getImageData(X0,Y0,X1-X0+1,Y1-Y0+1),D=img.data,w=X1-X0+1,dark=lum(rgb(cor))<70;
+ for(let X=X0;X<=X1;X++){const fi=((X-cx)/s-x0)/(x1-x0)*N,i=Math.max(0,Math.min(N,Math.round(fi))),yt=cy+low[i]*s,sa=arc[i];
+  for(let Y=Math.max(Y0,Math.ceil(yt+ya));Y<=Math.min(Y1,yt+yb);Y++){const z=(1-(Y-yt)/dep)*Hmm;let h=0,g=0;
+   for(const sg of [1,-1]){const u=(sa+sg*z*tg)/pitch,f=u-Math.round(u),dd=Math.abs(f)*pitch*ca,v=Math.max(0,Math.min(1,(1.1-dd)/0.7));if(v>h){h=v;g=f*sg}}
+   if(h<=0)continue;const k=((Y-Y0)*w+(X-X0))*4;if(D[k+3]<200)continue;const luz=dark?1+0.6*h:1+0.24*h,somb=g>0?0.92:1;
+   for(let c=0;c<3;c++)D[k+c]=Math.max(0,Math.min(255,D[k+c]*luz*(h>0.15&&h<0.6?somb:1)))}}
+ x.putImageData(img,X0,Y0)}
 /* cor da caixa: sem fundo, o plástico faz de fundo; avisa se o desenho se perde */
 const distC=(a,b)=>{const [r1,g1,b1]=rgb(a),[r2,g2,b2]=rgb(b),rm=(r1+r2)/2;return Math.sqrt((2+rm/256)*(r1-r2)**2+4*(g1-g2)**2+(2+(255-rm)/256)*(b1-b2)**2)};
 function perde(G,cor){let n=0,t=0;for(const [k,v] of Object.entries(G.cont)){t+=v;if(distC(BY[k][2],cor)<110)n+=v}return t?n/t:0}
@@ -139,7 +165,7 @@ function desenhaEsquema(c,m,forma,letra,px,tam,d){const P=PR[forma+tam],G=grelha
  for(let i=0;i<=G.H;i++){const t=th(i,G.H);x.fillStyle=t?"#3a3a3a":"#cfcfcf";x.fillRect(ox,oy+i*cell-(t?1:0.5),G.W*cell,t?2:1)}
  return cods.map(k=>[k,sim[k]])}
 const tempo=n=>{const m=Math.round(n*15/60/15)*15,h=Math.floor(m/60),r=m%60;return "≈ "+(h?(r?`${h} h ${r}`:`${h} h`):`${r} min`)};
-const nivel=G=>Object.keys(G.cont).length<=4?"Fácil":"Médio";
+const nivel=G=>{const c=Object.keys(G.cont).length,n=G.pontos||0;return c<=4&&n<=450?"Fácil":c<=6&&n<=900?"Médio":"Desafiante"};
 
 /* montra */
 const AMOSTRA={frase:{txt:"MAE ♥",tcor:"321",fundo:""},desenho:null};
@@ -183,7 +209,7 @@ const F={vista:"bordado",txt:"",tcor:"321",tfundo:"3865",des:{},dcor:"321",dfund
 function ajusta(){const ts=tiposDe(F.id);if(!ts.includes(F.tipo))F.tipo=ts[0]||"kit";const fs=formasDe(F.id,F.tipo);if(!fs.includes(F.forma))F.forma=fs[0]||"redonda";const tm=tamsDe(F.id,F.tipo,F.forma);if(!tm.includes(F.tam))F.tam=tm[0]||85;const al=altsDe(F.id,F.tipo,F.forma,F.tam);if(!al.includes(F.alt))F.alt=al[0]||5}
 function abrirFicha(id){if(!PROD[id])return;Object.assign(F,{vista:"bordado",id,tipo:"kit",fundo:false,forma:"redonda",tam:85,alt:3,cor:PADRAO[id]||"#f5f3ec",base:"",letra:"A",qtd:1,zoom:1});ajusta();$("fLetra").value="A";if(id==="frase"){F.txt="";$("fTxt").value=""}ficha();abrir("ficha")}
 function dadosF(){const P=PR[F.forma+F.tam],k=F.forma+F.tam;if(!F.des[k])F.des[k]=new Array(P.W*P.H).fill("");
- return F.id==="frase"?{txt:F.txt,tcor:F.tcor,fundo:F.fundo?F.tfundo:""}:F.id==="desenho"?{draw:F.des[k],fundo:F.fundo?F.dfundo:""}:{comFundo:F.fundo}}
+ return F.id==="frase"?{txt:F.txt,tcor:F.tcor,fundo:F.fundo?F.tfundo:""}:F.id==="desenho"?{draw:F.des[k],fundo:F.fundo?F.dfundo:"",grelha:true}:{comFundo:F.fundo}}
 function ficha(){ajusta();if(!fundoOK(F))F.fundo=false;const m=mod(F.id),G=grelha(m,F.forma,F.letra,F.tam,dadosF()),v=varOf(F.id,vt(F),F.forma,F.tam);
  $("fNome").textContent=PROD[F.id].t||m.nome;$("fTema").textContent=m.tema;$("fPreco").textContent=isNaN(precoItem(F))?"":eur(precoItem(F));
  $("fTipo").innerHTML=tiposDe(F.id).map(k=>`<button class="optb${k===F.tipo?" on":""}" data-v="${k}">${TIPOS[k]}<small>desde ${eur(minP(vars(F.id).filter(x=>x.tipo===k)))}</small></button>`).join("");
@@ -196,7 +222,7 @@ function ficha(){ajusta();if(!fundoOK(F))F.fundo=false;const m=mod(F.id),G=grelh
  document.querySelectorAll("#fForma .optb").forEach(b=>{b.hidden=!fs.includes(b.dataset.v);b.classList.toggle("on",b.dataset.v===F.forma)});
  document.querySelector('#fForma [data-v="redonda"] small').textContent="Ø "+F.tam+" mm";document.querySelector('#fForma [data-v="quadrada"] small').textContent=F.tam+" × "+F.tam+" mm";
  $("fLetraBox").style.display=F.id==="inicial"?"block":"none";
- $("fFraseBox").style.display=F.id==="frase"?"block":"none";$("fDesBox").style.display=F.id==="desenho"?"block":"none";$("fCanvas").classList.toggle("pintar",F.id==="desenho");
+ $("fFraseBox").style.display=F.id==="frase"?"block":"none";$("fDesBox").style.display=F.id==="desenho"?"block":"none";$("ficha").classList.toggle("desenho",F.id==="desenho");$("fCanvas").classList.toggle("pintar",F.id==="desenho");
  const pal=(sel,extra)=>(extra?`<button class="dot none${!sel?" on":""}" data-c="" title="Sem fundo" aria-label="Sem fundo"></button>`:"")+PALETA.map(c=>`<button class="dot sm${c===sel?" on":""}" data-c="${c}" style="background:${BY[c][2]}" title="Anchor ${anc(c)} · ${BY[c][1]}" aria-label="Anchor ${anc(c)} ${BY[c][1]}"></button>`).join("");
  if(F.id==="frase"){const P=PR[F.forma+F.tam],n=ladoFrase(P,F.forma),cg=capacidade(n,FONTES[0]),cp=capacidade(n,FONTES[1]),L=paginar(F.txt,n);
   $("fCap").textContent=`Nesta caixa cabem ${cg.linhas} linha${cg.linhas>1?"s":""} de ${cg.porLinha} letras grandes, ou ${cp.linhas} linhas de ${cp.porLinha} letras pequenas.`;
@@ -212,10 +238,10 @@ function ficha(){ajusta();if(!fundoOK(F))F.fundo=false;const m=mod(F.id),G=grelh
  $("fCorAviso").classList.toggle("mau",pp>=0.12);
  $("fBase").innerHTML=`<button class="dot igual${!F.base?" on":""}" data-c="" title="Igual à tampa" aria-label="Base igual à tampa" style="background:${F.cor}"><span>=</span></button>`+CORES.map(([c,n])=>`<button class="dot${c===F.base?" on":""}" data-c="${c}" style="background:${c}" title="${n}" aria-label="Base ${n}"></button>`).join("");
  $("fCorNome").textContent=corNome(F.cor);$("fBaseNome").textContent=F.base?corNome(F.base):"igual à tampa";
- $("fPontos").textContent=G.pontos;$("fTempo").textContent=F.tipo==="bordado"?"Pronto":tempo(G.pontos);$("fTempoLab").textContent=F.tipo==="bordado"?"já bordado":"a bordar";$("fPontosLab").textContent=F.fundo?"pontos com fundo":"pontos";$("fCores").textContent=Object.keys(G.cont).length;
+ $("fPontos").textContent=G.pontos;$("fTempo").textContent=F.tipo==="bordado"?"Pronto":tempo(G.pontos);$("fTempoLab").textContent=F.tipo==="bordado"?"já bordado":"a bordar";$("fPontosLab").textContent=F.fundo?"pontos com fundo":"pontos";$("fCores").textContent=Object.keys(G.cont).length;if($("fNivel"))$("fNivel").textContent=F.tipo==="bordado"?"—":F.id==="desenho"&&!G.pontos?"—":nivel(G);
  const nc=Object.keys(G.cont).length;
  $("fInkit").innerHTML=(F.tipo==="bordado"?["Caixa impressa em 3D, já bordada à mão",F.fundo?"Com o fundo todo bordado":"O desenho bordado; a cor da caixa faz de fundo","Contra-tampa já posta: não se veem as costas","Feita por encomenda, com as cores que escolheres"]
-  :[F.fundo?"Caixa impressa em 3D, com a tampa toda furada para o fundo":"Caixa impressa em 3D, com furos só onde há pontos",`Fios Anchor cortados à medida (${nc} cores)`,"Contra-tampa que encaixa por dentro e esconde as costas","Agulha de ponta romba, esquema a cores e guia"]).map(t=>`<li>${t}</li>`).join("");
+  :[`Caixa impressa em 3D: base, ${F.fundo?"tampa toda furada para o fundo":"tampa com furos só onde há pontos"} e contra-tampa`,`Fios Anchor das ${nc} cores, cortados à medida e enrolados em bobines`,"Agulha de ponta romba (não pica)","Folheto com o esquema a cores e as instruções passo a passo","Tirinha de papel para enfiar a linha na agulha"]).map(t=>`<li>${t}</li>`).join("");
  $("fAviso").textContent=m.min&&G.n<m.min?"Este desenho tem muito detalhe; fica melhor na caixa maior.":"";
  $("fQtd").textContent=F.qtd;document.querySelectorAll("#fVista button").forEach(b=>b.classList.toggle("on",b.dataset.v===F.vista));
  if(F.vista==="esquema"&&CZ.verEsquema){const leg=desenhaEsquema($("fCanvas"),m,F.forma,F.letra,460,F.tam,dadosF());$("fLeg").innerHTML=leg.map(([k,s])=>`<span><i style="background:${BY[k][2]};color:${lum(rgb(BY[k][2]))<140?"#fff":"#000"}">${s}</i>Anchor ${anc(k)}</span>`).join("");$("fLeg").hidden=false}
@@ -249,7 +275,7 @@ $("fCorAviso").addEventListener("click",e=>{const b=e.target.closest("[data-c]")
   const extra=F.id==="frase"?{txt:limpaFrase(F.txt).trim(),tcor:F.tcor,tfundo:F.fundo?F.tfundo:""}:F.id==="desenho"?{dz:codDes(F.des[F.forma+F.tam]),dfundo:F.fundo?F.dfundo:""}:{};
   if(CAT){const it={...F,...extra,fundo:F.fundo&&fundoOK(F)?1:0,letra:F.id==="inicial"?F.letra:"",base:F.base};
    const pr=precoItem(F),linhas=["Olá! Queria encomendar:",semHtml(tituloItem(it)),semHtml(detalheItem(it)),`Quantidade: ${F.qtd}`+(isNaN(pr)?"":` · ${eur(pr*F.qtd)}`)];
-   if(F.id==="desenho")linhas.push("(Envio a imagem do meu desenho a seguir.)");
+   linhas.push("","Código do pedido (não apagues):",codPedido(it));
    await pedirDirect(linhas.join("\n"));return}
   const b=$("fJuntar");b.disabled=true;b.textContent="A juntar…";
   try{await juntar({...F,...extra,fundo:F.fundo&&fundoOK(F)?1:0,letra:F.id==="inicial"?F.letra:"",base:F.base});
@@ -282,18 +308,27 @@ let arrasto=null;
 $("fCanvas").addEventListener("pointerdown",e=>{if(F.id!=="desenho"||F.vista!=="bordado")return;e.preventDefault();
  if(F.ferr==="mover"){const w=$("fZw");arrasto={x:e.clientX,y:e.clientY,l:w.scrollLeft,t:w.scrollTop};$("fCanvas").setPointerCapture(e.pointerId);return}
  $("fCanvas").setPointerCapture(e.pointerId);aPintar=true;pinta(e)});
-$("fCanvas").addEventListener("pointermove",e=>{if(arrasto){const w=$("fZw");w.scrollLeft=arrasto.l-(e.clientX-arrasto.x);w.scrollTop=arrasto.t-(e.clientY-arrasto.y);return}if(aPintar&&F.ferr!=="balde")pinta(e)});
+function destaca(e){const h=$("fHover");if(!h)return;const i=F.id==="desenho"&&F.ferr!=="mover"&&e?celula(e):-1;if(i<0){h.hidden=true;return}
+ const c=$("fCanvas"),t=c._t,P=t.P,r=c.getBoundingClientRect(),sc=r.width/c.width,k=i%P.W,row=Math.floor(i/P.W),jt=P.ny-1-row,
+ L=(t.cx+P.X(k)*t.s)*sc+c.offsetLeft,T=(t.cy-P.Y(jt)*t.s)*sc+c.offsetTop,Z=P.o.passo*t.s*sc;
+ Object.assign(h.style,{left:L+"px",top:T+"px",width:Z+"px",height:Z+"px",borderColor:F.ferr==="borracha"?"#fff":BY[F.dcor][2]});h.hidden=false}
+$("fCanvas").addEventListener("pointerleave",()=>destaca(null));
+$("fCanvas").addEventListener("pointermove",e=>{destaca(e);if(arrasto){const w=$("fZw");w.scrollLeft=arrasto.l-(e.clientX-arrasto.x);w.scrollTop=arrasto.t-(e.clientY-arrasto.y);return}if(aPintar&&F.ferr!=="balde")pinta(e)});
 const pararPintar=()=>{arrasto=null;if(aPintar){aPintar=false;ficha()}};$("fCanvas").addEventListener("pointerup",pararPintar);$("fCanvas").addEventListener("pointercancel",pararPintar);
 function ligarDesenho(){}
 
+/* código do pedido para a app dos kits: o mesmo _cz, compacto (desenho em RLE) e em base64url */
+function zCZ(i){const z={id:i.id,tipo:i.tipo,fundo:i.fundo?1:0,forma:i.forma,tam:i.tam,alt:i.alt||5,cor:i.cor,base:i.base||""};
+ if(i.id==="inicial")z.letra=i.letra||"";if(i.id==="frase")Object.assign(z,{txt:i.txt||"",tcor:i.tcor||"",tfundo:i.fundo?i.tfundo||"":""});if(i.id==="desenho")Object.assign(z,{dz:i.dz||"",dfundo:i.fundo?i.dfundo||"":""});return z}
+const rle=s=>String(s||"").replace(/(.)\1*/g,r=>r[0]+(r.length>1?r.length:""));
+function codPedido(i){const z=zCZ(i);if(z.dz){z.dzr=rle(z.dz);delete z.dz}const b=new TextEncoder().encode(JSON.stringify(z));let t="";b.forEach(c=>t+=String.fromCharCode(c));
+ return "CZ1."+btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 /* propriedades da encomenda: visíveis para o cliente e, em _cz, tudo o que é preciso para produzir */
 function props(i){const p={};p["Cor da tampa"]=corNome(i.cor);p["Cor da base"]=i.base?corNome(i.base):"Igual à tampa";p["Altura da caixa"]=`${i.alt||5} cm`;
  if(i.id==="inicial")p["Letra"]=i.letra;
  if(i.id==="frase"){p["Frase"]=i.txt.replace(/\n/g," / ");p["Cor das letras"]=`Anchor ${anc(i.tcor)}`;p["Fundo bordado"]=i.fundo&&i.tfundo?`Anchor ${anc(i.tfundo)}`:"Sem fundo"}
  if(i.id==="desenho"){p["Desenho"]=`${decDes(i.dz,1e5).filter(Boolean).length} pontos desenhados`;p["Fundo bordado"]=i.fundo&&i.dfundo?`Anchor ${anc(i.dfundo)}`:"Sem fundo"}
- const z={id:i.id,tipo:i.tipo,fundo:i.fundo?1:0,forma:i.forma,tam:i.tam,alt:i.alt||5,cor:i.cor,base:i.base||""};
- if(i.id==="inicial")z.letra=i.letra||"";if(i.id==="frase")Object.assign(z,{txt:i.txt||"",tcor:i.tcor||"",tfundo:i.fundo?i.tfundo||"":""});if(i.id==="desenho")Object.assign(z,{dz:i.dz||"",dfundo:i.fundo?i.dfundo||"":""});
- p["_cz"]=JSON.stringify(z);
+ p["_cz"]=JSON.stringify(zCZ(i));
  return p}
 
 /* carrinho da Shopify */
@@ -383,6 +418,15 @@ function ligarPartilha(){const b=$("fPartilhar");if(!b)return;
  $("pPartilhar").onclick=async()=>{try{await navigator.share({files:[new File([imgPartilha],"cruzinha.png",{type:"image/png"})],title:"A minha caixa Cruzinha"})}catch(e){if(e&&e.name!=="AbortError")$("pMsg").textContent="Não foi possível partilhar daqui: guarda a imagem e partilha-a depois."}};
  $("pGuardar").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(imgPartilha);a.download="a-minha-caixa-cruzinha.png";document.body.appendChild(a);a.click();a.remove();$("pMsg").textContent="Imagem guardada."}}
 
+/* 13. decoração de Natal: neve discreta e luzes no cabeçalho; liga de 20 nov a 6 jan (inclusive) */
+function natal(){if(!CZ.natal)return;const d=new Date(),m=d.getMonth(),dia=d.getDate();if(!((m===10&&dia>=20)||m===11||(m===0&&dia<=6)))return;
+ const reduz=matchMedia("(prefers-reduced-motion: reduce)").matches,hd=document.querySelector("header");document.body.classList.add("natal");
+ if(hd&&!hd.querySelector(".luzes")){const L=document.createElement("div");L.className="luzes";L.setAttribute("aria-hidden","true");const cores=["#c72b3b","#f5d45e","#61c680","#a3d8e1","#f59a5f"];
+  const n=Math.max(12,Math.round(innerWidth/46));L.innerHTML=Array.from({length:n},(_,i)=>`<i style="--c:${cores[i%cores.length]};--d:${(i%5)*0.37}s"></i>`).join("");hd.appendChild(L)}
+ if(reduz)return;const c=document.createElement("canvas");c.className="neve";c.setAttribute("aria-hidden","true");document.body.appendChild(c);const x=c.getContext("2d");
+ let W,H,fl=[];const tam=()=>{W=c.width=innerWidth;H=c.height=innerHeight;const n=Math.round(Math.min(70,W*H/26000));while(fl.length<n)fl.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.2,v:0.25+Math.random()*0.6,o:Math.random()*6});fl.length=n};
+ tam();addEventListener("resize",tam);let t=0;const step=()=>{if(document.hidden){requestAnimationFrame(step);return}t+=0.01;x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.85)";
+  for(const f of fl){f.y+=f.v;f.x+=Math.sin(t+f.o)*0.3;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}x.globalAlpha=0.35+f.r/5;x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}x.globalAlpha=1;requestAnimationFrame(step)};step()}
 let tt=null;function toast(t){const el=$("toast");if(!el)return;el.textContent=t;el.style.display="block";clearTimeout(tt);tt=setTimeout(()=>el.style.display="none",2400)}
 function faixa(){const el=$("faixa");if(!el)return;let fechada=false;try{fechada=sessionStorage.getItem("faixa-fechada")==="1"}catch(e){}
  const ate=el.dataset.ate?new Date(el.dataset.ate+"T23:59:59"):null;if(fechada||(ate&&!isNaN(ate)&&new Date()>ate)){el.remove();return}el.hidden=false;
@@ -393,7 +437,7 @@ const sc=$("scrim");if(sc)sc.addEventListener("click",fechar);
 document.addEventListener("click",e=>{if(e.target.closest("[data-fechar]"))fechar()});
 document.addEventListener("click",e=>{const a=e.target.closest('a[href="#guia"]');if(a){const g=$("guia");if(g)g.open=true}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){fechar();const p=$("partilha");if(p)p.hidden=true}});
-faixa();hero();colecoes();montra();ligarMontra();ligarVale();ligarCarrinho();
+faixa();natal();hero();colecoes();montra();ligarMontra();ligarVale();ligarCarrinho();
 if($("ficha")){ligarFicha();ligarPartilha();const fi=$("ficha");if(fi.classList.contains("inline")){const m=fi.dataset.modelo;if(PROD[m])abrirFicha(m)}}
 if(!CAT){conta();lerCarrinho()}
 if(CAT)document.querySelectorAll('header a.cartbtn[href*="ig.me"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();pedirDirect("Olá! Gostava de encomendar um kit Cruzinha.")}));

@@ -233,3 +233,46 @@ details .rte p{margin:0 0 14px;color:var(--soft)}
 @media(max-width:560px){.valebox .two{grid-template-columns:minmax(0,1fr);gap:0}}
 .ugcvazio span{flex:none;line-height:1}
 @media(max-width:560px){.ugcvazio{flex-direction:column;text-align:center}}
+/* 2. botão Partilhar centrado (com espaço igual dos dois lados para o × no telemóvel) */
+.vtop{width:100%;justify-content:center}
+@media(max-width:820px){.vtop{padding:0 44px}}
+/* 5. ficha: a imagem fica fixa e só a coluna das opções faz scroll */
+@media(min-width:821px){
+ #ficha.open:not(.inline){overflow:hidden;display:flex;flex-direction:column}
+ #ficha:not(.inline) .fgrid2{flex:1;min-height:0;max-height:inherit}
+ #ficha:not(.inline) .fpic{min-height:0;overflow:auto;justify-content:flex-start;padding-top:30px}
+ #ficha:not(.inline) .fbody{overflow:auto;overscroll-behavior:contain;min-height:0}
+ #ficha:not(.inline) .zw{width:min(100%,460px,calc(96dvh - 150px))}
+ #ficha.inline .fpic{position:sticky;top:12px;align-self:start;border-radius:24px 0 0 24px}
+}
+@media(max-width:820px){
+ #ficha.open:not(.inline){overflow:hidden;display:flex;flex-direction:column}
+ #ficha:not(.inline) .fgrid2{display:flex;flex-direction:column;min-height:0;flex:1}
+ #ficha:not(.inline) .fpic{flex:none;min-height:0;padding:14px 16px 12px;gap:8px}
+ #ficha:not(.inline) .zw{width:min(100%,30dvh,380px)}
+ #ficha:not(.inline) .fbody{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding-bottom:0}
+ #ficha:not(.inline) .buy{margin-bottom:0}
+}
+/* 8. quatro factos (pontos, tempo, cores, dificuldade) */
+.facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:480px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 12. desenha a tua: quadrado debaixo do cursor */
+.zw{position:relative}
+.zw .hover{position:absolute;border:2.5px solid #fff;border-radius:3px;box-shadow:0 0 0 1.5px rgba(0,0,0,.55);pointer-events:none;box-sizing:border-box;transition:left .04s,top .04s}
+/* 7. fotos reais */
+.ugc figcaption{font-size:13.5px;color:var(--soft);margin-top:6px;font-weight:700}
+.ugcnota{grid-column:1/-1;margin:4px 0 0;color:var(--soft);font-size:14.5px}
+/* 13. Natal: luzes no cabeçalho e neve */
+.luzes{position:absolute;left:0;right:0;bottom:-9px;height:16px;display:flex;justify-content:space-around;pointer-events:none;z-index:5}
+.luzes::before{content:"";position:absolute;left:0;right:0;top:2px;height:2px;background:rgba(20,34,63,.35);border-radius:2px}
+.luzes i{position:relative;width:8px;height:11px;margin-top:4px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 8px var(--c);animation:pisca 2.2s ease-in-out infinite;animation-delay:var(--d)}
+.luzes i::before{content:"";position:absolute;left:2px;top:-3px;width:4px;height:4px;background:#5a5a5a;border-radius:1px}
+@keyframes pisca{0%,100%{opacity:1}50%{opacity:.35;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.luzes i{animation:none}}
+.neve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:19}
+@media(max-width:820px){
+ #ficha.open.desenho:not(.inline){display:block;overflow:auto}
+ #ficha.desenho:not(.inline) .fgrid2{display:block}
+ #ficha.desenho:not(.inline) .fbody{overflow:visible}
+ #ficha.desenho:not(.inline) .zw{width:min(100%,460px)}
+}

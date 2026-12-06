@@ -7,7 +7,7 @@
 <title>{{ page_title }}{% unless page_title contains shop.name %} · {{ shop.name }}{% endunless %}</title>
 {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
 <link rel="canonical" href="{{ canonical_url }}">
-{%- if settings.favicon != blank -%}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">{%- endif -%}
+{%- if settings.favicon != blank -%}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">{%- else -%}<link rel="icon" type="image/png" sizes="64x64" href="{{ 'cz-favicon.png' | asset_url }}"><link rel="apple-touch-icon" href="{{ 'cz-icone-180.png' | asset_url }}">{%- endif -%}
 {% render 'cz-meta' %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -3,7 +3,7 @@
   <div class="fgrid2">
     <div class="fpic">
       <div class="vtop"><div class="toggle" id="fVista" style="display:none"><button data-v="bordado" class="on">Caixa bordada</button></div><button class="pbtn" id="fPartilhar">Partilhar</button></div>
-      <div class="zw" id="fZw"><canvas id="fCanvas"></canvas></div>
+      <div class="zw" id="fZw"><canvas id="fCanvas"></canvas><div class="hover" id="fHover" hidden></div></div>
       <div class="zoom" id="fZoom" hidden><button id="fZm" aria-label="Afastar">−</button><span id="fZv">100%</span><button id="fZp" aria-label="Aproximar">+</button><button class="zmov" id="fMover" hidden>✋ Mover</button></div>
       <div class="leg" id="fLeg" hidden></div>
       <div id="fDesBox" class="ftools" style="display:none">
@@ -45,7 +45,8 @@
       </div>
       <div id="fLetraBox" style="display:none"><div class="lab"><label for="fLetra">A tua inicial (1 ou 2 letras)</label></div><input class="inp" id="fLetra" maxlength="2" value="A" style="max-width:140px"></div>
       <p class="err" id="fAviso"></p>
-      <div class="facts"><div><b id="fPontos">0</b><span id="fPontosLab">pontos</span></div><div><b id="fTempo">0 h</b><span id="fTempoLab">a bordar</span></div><div><b id="fCores">0</b><span>cores de fio</span></div></div>
+      <div class="facts"><div><b id="fPontos">0</b><span id="fPontosLab">pontos</span></div><div><b id="fTempo">0 h</b><span id="fTempoLab">a bordar</span></div><div><b id="fCores">0</b><span>cores de fio</span></div><div><b id="fNivel">—</b><span>dificuldade</span></div></div>
+      <div class="lab">O que vem no kit</div>
       <ul class="inkit" id="fInkit"></ul>
       <div class="buy"><span class="price p2" id="fPreco2"></span><div class="qty"><button id="fMenos" aria-label="Menos">−</button><span id="fQtd">1</span><button id="fMais" aria-label="Mais">+</button></div><button class="cta add" id="fJuntar">Juntar ao carrinho</button></div>
     </div>

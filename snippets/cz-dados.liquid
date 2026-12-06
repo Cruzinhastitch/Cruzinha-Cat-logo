@@ -5,6 +5,8 @@
 window.CZ = {
   catalogo: {{ settings.modo_catalogo | json }},
   ig: {{ settings.instagram | default: 'cruzinha.pt' | remove: '@' | strip | json }},
+  retirados: {{ settings.desenhos_retirados | default: '' | downcase | remove: ' ' | split: ',' | json }},
+  natal: {{ settings.natal | json }},
   txtEncomendar: {{ settings.texto_encomendar | default: 'Encomendar por mensagem' | json }},
   gratis: {{ settings.portes_gratis | default: 40 | times: 100 | round }},
   duo: {{ settings.duo_desconto | default: 0 | times: 100 | round }},
