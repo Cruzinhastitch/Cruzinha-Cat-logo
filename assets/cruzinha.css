@@ -276,3 +276,11 @@ details .rte p{margin:0 0 14px;color:var(--soft)}
  #ficha.desenho:not(.inline) .fbody{overflow:visible}
  #ficha.desenho:not(.inline) .zw{width:min(100%,460px)}
 }
+/* correções 6 dez: fotos sempre quadradas; na ficha (computador) a coluna das opções tem scroll e o botão Encomendar fica à vista */
+.ugc img{height:auto;aspect-ratio:1/1;object-fit:cover;display:block}
+@media(min-width:821px){
+ #ficha.open:not(.inline) .fgrid2{grid-template-rows:minmax(0,1fr);height:100%}
+ #ficha:not(.inline) .fbody{display:flex;flex-direction:column;padding-bottom:0}
+ #ficha:not(.inline) .fbody>.tag{align-self:flex-start}
+ #ficha:not(.inline) .fbody .buy{position:sticky;bottom:0;margin:20px -26px 0;padding:14px 26px 18px;background:var(--bg);box-shadow:0 -8px 20px rgba(0,0,0,.06);z-index:2}
+}
