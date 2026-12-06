@@ -2,7 +2,7 @@
   <div class="shead"><div><h2>{{ section.settings.titulo | escape }}</h2><p>{{ section.settings.sub | escape }}</p></div></div>
   <div class="ugc" id="ugc">
   {%- if section.blocks.size == 0 -%}
-    {%- assign fotos = 'cz-foto-arvore.jpg|Árvore de Natal,cz-foto-moldura.jpg|Moldura «Feliz Natal»,cz-foto-lua.jpg|Lua e estrelas,cz-foto-kit.jpg|O kit aberto: caixa, fios e esquema' | split: ',' -%}
+    {%- assign fotos = 'cz-foto-arvore.jpg|Árvore de Natal;cz-foto-moldura.jpg|Moldura «Feliz Natal»;cz-foto-lua.jpg|Lua e estrelas;cz-foto-kit.jpg|O kit aberto: caixa, fios e esquema' | split: ';' -%}
     {%- for f in fotos -%}{%- assign fp = f | split: '|' -%}
     <figure><img src="{{ fp[0] | asset_url }}" alt="{{ fp[1] | escape }}" loading="lazy" width="900" height="900"><figcaption>{{ fp[1] | escape }}</figcaption></figure>
     {%- endfor -%}
