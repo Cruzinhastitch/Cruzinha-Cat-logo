@@ -4,6 +4,7 @@
 <script>
 window.CZ = {
   catalogo: {{ settings.modo_catalogo | json }},
+  wa: {{ settings.whatsapp | default: '' | remove: ' ' | remove: '+' | json }},
   ig: {{ settings.instagram | default: 'cruzinha.pt' | remove: '@' | strip | json }},
   retirados: {{ settings.desenhos_retirados | default: '' | downcase | remove: ' ' | split: ',' | json }},
   natal: {{ settings.natal | json }},

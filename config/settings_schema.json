@@ -25,6 +25,13 @@
       },
       {
         "type": "text",
+        "id": "whatsapp",
+        "label": "Número de WhatsApp para os pedidos",
+        "info": "Com o indicativo, só algarismos (ex.: 351913778397). Vazio = os pedidos vão para o Instagram.",
+        "default": "351913778397"
+      },
+      {
+        "type": "text",
         "id": "texto_encomendar",
         "label": "Texto do botão",
         "default": "Encomendar por mensagem"

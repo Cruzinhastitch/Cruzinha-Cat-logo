@@ -3,7 +3,8 @@
   <nav><a href="{{ routes.root_url }}#colecoes">Coleções</a><a href="{{ routes.root_url }}#kits">Kits</a><a href="{{ routes.root_url }}#vales">Vales</a><a href="{{ routes.root_url }}#como">Como funciona</a><a href="{{ routes.root_url }}#perguntas">Perguntas</a></nav>
 {%- assign cz_ig = settings.instagram | default: 'cruzinha.pt' | remove: '@' | strip -%}
   {%- if settings.modo_catalogo -%}
-  <a class="cartbtn" href="https://ig.me/m/{{ cz_ig }}" target="_blank" rel="noopener" aria-label="Encomendar por mensagem no Instagram">Encomendar</a>
+  {%- assign cz_wa = settings.whatsapp | default: '' | remove: ' ' | remove: '+' -%}
+  {%- if cz_wa != blank -%}<a class="cartbtn" href="https://wa.me/{{ cz_wa }}" target="_blank" rel="noopener" aria-label="Encomendar por mensagem no WhatsApp">Encomendar</a>{%- else -%}<a class="cartbtn" href="https://ig.me/m/{{ cz_ig }}" target="_blank" rel="noopener" aria-label="Encomendar por mensagem no Instagram">Encomendar</a>{%- endif -%}
   {%- else -%}
   <a class="cartbtn" id="abrirCarrinho" href="{{ routes.cart_url }}" data-abrir-carrinho aria-label="Abrir o carrinho">Carrinho <b id="nCart">{{ cart.item_count }}</b></a>
   {%- endif -%}

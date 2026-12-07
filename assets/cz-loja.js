@@ -18,7 +18,7 @@ const EXTRAS={frase:{id:"frase",nome:"A tua frase",tema:"Personalizado",custom:t
 const mod=id=>EXTRAS[id]||MODELOS.find(m=>m.id===id);
 const GRATIS=(CZ.gratis||0)/100,DUO=(CZ.duo||0)/100;
 /* modo catálogo: sem carrinho, encomendas pelo Direct do Instagram */
-const CAT=!!CZ.catalogo,IG=String(CZ.ig||"cruzinha.pt").replace(/^@/,"").trim(),TXT_ENC=CZ.txtEncomendar||"Encomendar por mensagem";
+const WA=String(CZ.wa||"").replace(/\D/g,""),CAT=!!CZ.catalogo,IG=String(CZ.ig||"cruzinha.pt").replace(/^@/,"").trim(),TXT_ENC=CZ.txtEncomendar||"Encomendar por mensagem";
 const semHtml=s=>{const d=document.createElement("textarea");d.innerHTML=String(s).replace(/<[^>]*>/g,"");return d.value};
 async function copiar(txt){try{await navigator.clipboard.writeText(txt);return true}catch(e){}
  try{const a=document.createElement("textarea");a.value=txt;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();return ok}catch(e){return false}}
@@ -29,23 +29,31 @@ function modalPedido(){let m=document.getElementById("pedido");if(m)return m;
   <p style="font-size:40px;margin:0">✅</p>
   <h2 id="pedTit" style="margin:4px 0 8px;font-size:24px"></h2>
   <p id="pedInfo" style="margin:0 0 12px"></p>
-  <pre id="pedTxt" style="text-align:left;white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 14px;font:600 14px/1.45 Nunito,system-ui,sans-serif;user-select:all;-webkit-user-select:all;max-height:30vh;overflow:auto"></pre>
+  <pre id="pedTxt" style="text-align:left;white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 14px;overflow-wrap:anywhere;font:600 14px/1.45 Nunito,system-ui,sans-serif;user-select:all;-webkit-user-select:all;max-height:30vh;overflow:auto"></pre>
   <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+   <a class="cta" id="pedWa" target="_blank" rel="noopener" hidden>Enviar pelo WhatsApp</a>
    <a class="cta" id="pedAbrir" target="_blank" rel="noopener">Abrir o Direct do Instagram</a>
    <button class="chip" id="pedCopiar">Copiar outra vez</button>
    <button class="chip" id="pedFechar">Fechar</button>
   </div>
-  <p class="hint" style="margin:12px 0 0">No Direct, carrega sem largar na caixa de mensagem e escolhe «Colar».</p>
+  <p class="hint" id="pedDica" style="margin:12px 0 0">No Direct, carrega sem largar na caixa de mensagem e escolhe «Colar».</p>
  </div>`;
  document.body.appendChild(m);
  const fechaP=()=>{m.hidden=true};
  m.addEventListener("click",e=>{if(e.target===m)fechaP()});
  m.querySelector("#pedFechar").onclick=fechaP;
- m.querySelector("#pedAbrir").addEventListener("click",()=>setTimeout(fechaP,300));
+ m.querySelector("#pedAbrir").addEventListener("click",()=>setTimeout(fechaP,300));m.querySelector("#pedWa").addEventListener("click",()=>setTimeout(fechaP,300));
  m.querySelector("#pedCopiar").onclick=async()=>{const ok=await copiar(m.querySelector("#pedTxt").textContent);toast(ok?"Copiado outra vez":"Seleciona o texto e copia-o à mão")};
  document.addEventListener("keydown",e=>{if(e.key==="Escape")fechaP()});
  return m}
-async function pedirDirect(txt){const ok=await copiar(txt),m=modalPedido();
+async function pedirDirect(txt){const ok=await copiar(txt),m=modalPedido(),wa=m.querySelector("#pedWa"),ig=m.querySelector("#pedAbrir");
+ if(WA){m.querySelector("#pedTit").textContent="O teu pedido está pronto";
+  m.querySelector("#pedInfo").textContent="Carrega em «Enviar pelo WhatsApp»: a mensagem abre já escrita, só tens de a enviar.";
+  m.querySelector("#pedTxt").textContent=txt;wa.href="https://wa.me/"+WA+"?text="+encodeURIComponent(txt);wa.hidden=false;
+  ig.textContent="Prefiro o Instagram";ig.className="chip";ig.style.textDecoration="none";ig.href="https://ig.me/m/"+encodeURIComponent(IG);
+  m.querySelector("#pedDica").textContent=ok?"Se preferires o Instagram, o pedido já está copiado: no Direct, carrega sem largar na caixa de mensagem e escolhe «Colar».":"Se preferires o Instagram, copia o texto acima e cola-o no Direct.";
+  m.hidden=false;wa.focus();return}
+ wa.hidden=true;ig.className="cta";ig.textContent="Abrir o Direct do Instagram";m.querySelector("#pedDica").textContent="No Direct, carrega sem largar na caixa de mensagem e escolhe «Colar».";
  m.querySelector("#pedTit").textContent=ok?"Pedido copiado!":"Copia o teu pedido";
  m.querySelector("#pedInfo").textContent=ok?"O resumo do teu pedido já está copiado. Abre o Direct do Instagram e cola-o na conversa.":"Não conseguimos copiar sozinhos: seleciona o texto abaixo, copia-o e cola-o no Direct do Instagram.";
  m.querySelector("#pedTxt").textContent=txt;m.querySelector("#pedAbrir").href="https://ig.me/m/"+encodeURIComponent(IG);
@@ -440,6 +448,6 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){fechar();const p=$(
 faixa();natal();hero();colecoes();montra();ligarMontra();ligarVale();ligarCarrinho();
 if($("ficha")){ligarFicha();ligarPartilha();const fi=$("ficha");if(fi.classList.contains("inline")){const m=fi.dataset.modelo;if(PROD[m])abrirFicha(m)}}
 if(!CAT){conta();lerCarrinho()}
-if(CAT)document.querySelectorAll('header a.cartbtn[href*="ig.me"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();pedirDirect("Olá! Gostava de encomendar um kit Cruzinha.")}));
+if(CAT)document.querySelectorAll('header a.cartbtn').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();pedirDirect("Olá! Gostava de encomendar um kit Cruzinha.")}));
 window.CZloja={abrirFicha,abrirCarrinho,lerCarrinho,desenha,mod,PADRAO,amostra};
 })();
