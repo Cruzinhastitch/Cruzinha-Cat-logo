@@ -1,5 +1,5 @@
-<section id="clientes"><div class="wrap">
-  <div class="shead"><div><h2>{{ section.settings.titulo | escape }}</h2><p>{{ section.settings.sub | escape }}</p></div></div>
+<section id="clientes" class="sec linho-roxo"><div class="wrap">
+  <div class="shead"><div><h2>{{ section.settings.titulo | escape }} <em>{{ section.settings.destaque | escape }}</em></h2><p>{{ section.settings.sub | escape }}</p></div></div>
   <div class="ugc" id="ugc">
   {%- if section.blocks.size == 0 -%}
     {%- assign fotos = 'cz-foto-arvore.jpg|Árvore de Natal;cz-foto-moldura.jpg|Moldura «Feliz Natal»;cz-foto-lua.jpg|Lua e estrelas;cz-foto-kit.jpg|O que vem no kit' | split: ';' -%}
@@ -23,8 +23,9 @@
       "type": "text",
       "id": "titulo",
       "label": "Título",
-      "default": "Bordados Cruzinha"
+      "default": "Bordados"
     },
+    { "type": "text", "id": "destaque", "label": "Título (parte em coral)", "default": "Cruzinha" },
     {
       "type": "text",
       "id": "sub",

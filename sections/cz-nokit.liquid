@@ -1,0 +1,25 @@
+<section id="nokit" class="sec sol"><div class="wrap">
+  <h2 class="nk-t">{{ section.settings.titulo | escape }} <em>{{ section.settings.destaque | escape }}</em></h2>
+  <div class="nk">
+    {%- for block in section.blocks -%}
+    <div {{ block.shopify_attributes }}><b>{{ block.settings.nome | escape }}</b><p>{{ block.settings.texto | escape }}</p></div>
+    {%- endfor -%}
+  </div>
+</div></section>
+
+{% schema %}
+{
+  "name": "O que vem no kit",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título", "default": "O que vem" },
+    { "type": "text", "id": "destaque", "label": "Título (parte em roxo)", "default": "no kit" }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Item", "settings": [
+      { "type": "text", "id": "nome", "label": "Nome", "default": "Item" },
+      { "type": "text", "id": "texto", "label": "Texto", "default": "" }
+    ] }
+  ],
+  "presets": [ { "name": "O que vem no kit" } ]
+}
+{% endschema %}

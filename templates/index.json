@@ -256,17 +256,56 @@
         "v4"
       ],
       "settings": {}
+    },
+    "nokit": {
+      "type": "cz-nokit",
+      "blocks": {
+        "a": {
+          "type": "item",
+          "settings": {
+            "nome": "A peça impressa",
+            "texto": "Moldura com a tela furada e 2 pés, ou caixa com a tampa furada."
+          }
+        },
+        "b": {
+          "type": "item",
+          "settings": {
+            "nome": "Fios Anchor",
+            "texto": "Cortados à medida, uma bobine por cor."
+          }
+        },
+        "c": {
+          "type": "item",
+          "settings": {
+            "nome": "Agulha",
+            "texto": "De ponta romba, e a tirinha para enfiar a linha."
+          }
+        },
+        "d": {
+          "type": "item",
+          "settings": {
+            "nome": "Esquema a cores",
+            "texto": "Folheto com o esquema e as instruções passo a passo."
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "settings": {}
     }
   },
   "order": [
     "hero",
     "molduras",
-    "perks",
     "kits",
-    "colecoes",
     "videos",
     "clientes",
     "como",
+    "nokit",
     "vales",
     "perguntas"
   ]

@@ -1,5 +1,6 @@
-<section id="kits"><div class="wrap">
-  <div class="shead"><div><h2>{{ section.settings.titulo | escape }}</h2><p>{{ section.settings.sub | escape }}</p></div><div class="chips" id="filtros"></div></div>
+<section id="kits" class="sec linho-creme"><div class="wrap">
+  <div class="shead"><div><span class="eyebrow">{{ section.settings.titulo | escape }}</span><h2>{{ section.settings.frase | escape }} <em>{{ section.settings.destaque | escape }}</em></h2></div><p style="max-width:42ch">{{ section.settings.sub | escape }}</p></div>
+  <div class="chips" id="filtros" style="margin-bottom:22px"></div>
   <div class="grid" id="grade"></div>
 </div></section>
 
@@ -13,11 +14,13 @@
       "label": "Título",
       "default": "As caixas Cruzinha"
     },
+    { "type": "text", "id": "frase", "label": "Título grande", "default": "Borda a tua caixa." },
+    { "type": "text", "id": "destaque", "label": "Título grande (parte em coral)", "default": "Guarda-a para sempre." },
     {
       "type": "text",
       "id": "sub",
       "label": "Subtítulo",
-      "default": "Escolhe o desenho; a forma e a cor da caixa escolhes a seguir."
+      "default": "Redondas ou quadradas, em 3 tamanhos (85, 100 e 125 mm), 3 alturas e 13 cores. Escolhe a cor da caixa nas bolinhas."
     }
   ],
   "presets": [
