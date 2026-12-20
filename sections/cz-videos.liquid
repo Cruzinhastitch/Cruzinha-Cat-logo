@@ -1,0 +1,44 @@
+{%- assign com_video = 0 -%}
+{%- for block in section.blocks -%}{%- if block.settings.video != blank -%}{%- assign com_video = com_video | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- if com_video > 0 -%}
+<section id="videos"><div class="wrap">
+  <div class="shead"><div><span class="eyebrow">{{ section.settings.etiqueta | escape }}</span><h2>{{ section.settings.titulo | escape }} <em>{{ section.settings.destaque | escape }}</em></h2></div></div>
+</div>
+<div class="vids">
+  {%- for block in section.blocks -%}{%- if block.settings.video != blank -%}
+  <div class="vid" {{ block.shopify_attributes }}>
+    {{ block.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', image_size: '540x' }}
+    <a href="{{ block.settings.link | default: '#molduras' }}">{%- if block.settings.imagem != blank -%}<img src="{{ block.settings.imagem | asset_url }}" alt="" width="54" height="54" loading="lazy">{%- endif -%}<span><b>{{ block.settings.produto | escape }}</b><small>{{ block.settings.preco | escape }}</small></span><i aria-hidden="true">+</i></a>
+  </div>
+  {%- endif -%}{%- endfor -%}
+</div>
+</section>
+<script>
+(function(){var r=matchMedia("(prefers-reduced-motion: reduce)");function f(){document.querySelectorAll("#videos video").forEach(function(v){if(r.matches){v.pause();v.removeAttribute("autoplay")}else{v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}})}f();if(r.addEventListener)r.addEventListener("change",f)})();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Vídeos",
+  "settings": [
+    { "type": "text", "id": "etiqueta", "label": "Etiqueta", "default": "Vídeos" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Vê a Cruzinha" },
+    { "type": "text", "id": "destaque", "label": "Título (parte em coral)", "default": "ponto a ponto." }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Vídeo",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Vídeo (Reel em 9:16)" },
+        { "type": "text", "id": "produto", "label": "Produto", "default": "Moldura Raposa" },
+        { "type": "text", "id": "preco", "label": "Preço", "default": "15 € (lançamento)" },
+        { "type": "text", "id": "link", "label": "Link do botão +", "default": "#molduras" },
+        { "type": "text", "id": "imagem", "label": "Miniatura (nome do ficheiro do tema)", "default": "cz-mold-raposa-pontos.webp" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Vídeos" } ]
+}
+{% endschema %}

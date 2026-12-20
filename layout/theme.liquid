@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14223f">
+<meta name="theme-color" content="#55263D">
 <title>{{ page_title }}{% unless page_title contains shop.name %} · {{ shop.name }}{% endunless %}</title>
 {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
 <link rel="canonical" href="{{ canonical_url }}">
@@ -11,7 +11,7 @@
 {% render 'cz-meta' %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 {{ 'cruzinha.css' | asset_url | stylesheet_tag }}
 {{ content_for_header }}
 </head>
@@ -37,5 +37,6 @@
 <script src="{{ 'cz-motifs.js' | asset_url }}" defer></script>
 <script src="{{ 'cz-geom.js' | asset_url }}" defer></script>
 <script src="{{ 'cz-loja.js' | asset_url }}" defer></script>
+<script src="{{ 'cz-molduras.js' | asset_url }}" defer></script>
 </body>
 </html>

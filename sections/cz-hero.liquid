@@ -3,12 +3,18 @@
     {%- if section.settings.kicker != blank -%}<span class="kicker">{{ section.settings.kicker | escape }}</span>{%- endif -%}
     <h1>{{ section.settings.titulo | escape }} <em>{{ section.settings.destaque | escape }}</em></h1>
     <p>{{ section.settings.texto | escape }}</p>
-    <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="cta" href="#kits"><span>Ver os <span data-n-desenhos></span> desenhos</span></a><a class="cta ghost" href="#como">Como funciona</a></div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="cta" href="#molduras"><span>{{ section.settings.botao1 | escape }}</span></a><a class="cta ghost" href="#kits"><span>Ver as caixas · <span data-n-desenhos></span> desenhos</span></a></div>
   </div>
-  <div class="shelf" aria-hidden="true">
-    <canvas data-hero="{{ section.settings.m1 | escape }}" data-cor="{{ section.settings.c1 }}"></canvas>
-    <canvas class="c2" data-hero="{{ section.settings.m2 | escape }}" data-cor="{{ section.settings.c2 }}"></canvas>
-    <canvas data-hero="{{ section.settings.m3 | escape }}" data-cor="{{ section.settings.c3 }}"></canvas>
+  <div class="palco" aria-hidden="true">
+    <img class="m m1" src="{{ 'cz-mold-raposa-marfim.webp' | asset_url }}" alt="" width="480" height="476">
+    <img class="m m3" src="{{ 'cz-mold-ourico-marfim.webp' | asset_url }}" alt="" width="480" height="476">
+    <img class="m m2" src="{{ 'cz-mold-coruja-marfim.webp' | asset_url }}" alt="" width="480" height="476">
+    <img class="m m1 pt" src="{{ 'cz-mold-raposa-pontos.webp' | asset_url }}" alt="" width="480" height="476" >
+    <img class="m m3 pt" src="{{ 'cz-mold-ourico-pontos.webp' | asset_url }}" alt="" width="480" height="476" >
+    <img class="m m2 pt" src="{{ 'cz-mold-coruja-pontos.webp' | asset_url }}" alt="" width="480" height="476" >
+    <canvas class="cx1" data-hero="{{ section.settings.m1 | escape }}" data-cor="{{ section.settings.c1 }}"></canvas>
+    <canvas class="cx2" data-hero="{{ section.settings.m2 | escape }}" data-cor="{{ section.settings.c2 }}"></canvas>
+    <div class="bob">{% render 'cz-bobine', largura: 96 %}</div>
   </div>
 </div></div>
 
@@ -16,79 +22,18 @@
 {
   "name": "Montra principal",
   "settings": [
-    {
-      "type": "text",
-      "id": "kicker",
-      "label": "Etiqueta",
-      "default": "Edição de Natal"
-    },
-    {
-      "type": "text",
-      "id": "titulo",
-      "label": "Título",
-      "default": "Borda a tua caixa."
-    },
-    {
-      "type": "text",
-      "id": "destaque",
-      "label": "Título (parte amarela)",
-      "default": "Guarda-a para sempre."
-    },
-    {
-      "type": "textarea",
-      "id": "texto",
-      "label": "Texto",
-      "default": "Kits de ponto de cruz em caixas impressas em 3D. A tampa já vem furada, os fios Anchor vêm cortados à medida e o esquema é a cores. Ideal para principiantes e para oferecer."
-    },
-    {
-      "type": "header",
-      "content": "As três caixas da montra"
-    },
-    {
-      "type": "paragraph",
-      "content": "Escreve o código do desenho (por exemplo painatal, apaixonado, azulejoflor, eletrico, lua)."
-    },
-    {
-      "type": "text",
-      "id": "m1",
-      "label": "Caixa da esquerda",
-      "default": "painatal"
-    },
-    {
-      "type": "color",
-      "id": "c1",
-      "label": "Cor",
-      "default": "#5c6b45"
-    },
-    {
-      "type": "text",
-      "id": "m2",
-      "label": "Caixa do meio",
-      "default": "apaixonado"
-    },
-    {
-      "type": "color",
-      "id": "c2",
-      "label": "Cor",
-      "default": "#1f3a5f"
-    },
-    {
-      "type": "text",
-      "id": "m3",
-      "label": "Caixa da direita",
-      "default": "azulejoflor"
-    },
-    {
-      "type": "color",
-      "id": "c3",
-      "label": "Cor",
-      "default": "#f5f3ec"
-    }
+    { "type": "text", "id": "kicker", "label": "Etiqueta", "default": "Novidade · molduras de animais" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Borda o teu animal." },
+    { "type": "text", "id": "destaque", "label": "Título (parte em coral)", "default": "Ou a tua caixa." },
+    { "type": "textarea", "id": "texto", "label": "Texto", "default": "Molduras de 15 × 15 cm e caixas para bordar, impressas em 3D e já furadas, com os fios Anchor cortados à medida e o esquema a cores." },
+    { "type": "text", "id": "botao1", "label": "Botão principal", "default": "Ver as molduras · desde 15 €" },
+    { "type": "header", "content": "As duas caixas da montra" },
+    { "type": "paragraph", "content": "Escreve o código do desenho (por exemplo painatal, apaixonado, azulejoflor, eletrico, lua)." },
+    { "type": "text", "id": "m1", "label": "Caixa da esquerda", "default": "painatal" },
+    { "type": "color", "id": "c1", "label": "Cor", "default": "#5c6b45" },
+    { "type": "text", "id": "m2", "label": "Caixa da direita", "default": "apaixonado" },
+    { "type": "color", "id": "c2", "label": "Cor", "default": "#1f3a5f" }
   ],
-  "presets": [
-    {
-      "name": "Montra principal"
-    }
-  ]
+  "presets": [ { "name": "Montra principal" } ]
 }
 {% endschema %}

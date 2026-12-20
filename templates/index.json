@@ -204,16 +204,70 @@
         "q9"
       ],
       "settings": {}
+    },
+    "molduras": {
+      "type": "cz-molduras",
+      "settings": {}
+    },
+    "videos": {
+      "type": "cz-videos",
+      "blocks": {
+        "v1": {
+          "type": "video",
+          "settings": {
+            "produto": "Caixa Apaixonado",
+            "preco": "desde 12,90 €",
+            "link": "#kits",
+            "imagem": "cz-mold-coruja-pontos.webp"
+          }
+        },
+        "v2": {
+          "type": "video",
+          "settings": {
+            "produto": "Moldura Raposa",
+            "preco": "15 € (lançamento)",
+            "link": "#molduras",
+            "imagem": "cz-mold-raposa-pontos.webp"
+          }
+        },
+        "v3": {
+          "type": "video",
+          "settings": {
+            "produto": "Caixa Pai Natal",
+            "preco": "desde 12,90 €",
+            "link": "#kits",
+            "imagem": "cz-mold-ourico-pontos.webp"
+          }
+        },
+        "v4": {
+          "type": "video",
+          "settings": {
+            "produto": "Moldura Coruja",
+            "preco": "15 € (lançamento)",
+            "link": "#molduras",
+            "imagem": "cz-mold-coruja-pontos.webp"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "settings": {}
     }
   },
   "order": [
     "hero",
+    "molduras",
     "perks",
-    "colecoes",
     "kits",
-    "vales",
+    "colecoes",
+    "videos",
     "clientes",
     "como",
+    "vales",
     "perguntas"
   ]
 }

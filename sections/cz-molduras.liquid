@@ -1,0 +1,20 @@
+<section class="sol" id="molduras"><div class="wrap">
+  <div class="shead"><div><span class="eyebrow">{{ section.settings.etiqueta | escape }}</span><h2>{{ section.settings.titulo | escape }} <em>{{ section.settings.destaque | escape }}</em></h2></div><p style="max-width:40ch">{{ section.settings.sub | escape }}</p></div>
+  <div class="mgrid" id="mgrid" data-kit="{{ section.settings.preco_kit }}" data-kit-antes="{{ section.settings.preco_antes }}" data-bordado="{{ section.settings.preco_bordado }}" data-base="{{ 'cz-mold-raposa-marfim.webp' | asset_url | split: 'cz-mold-raposa-marfim.webp' | first }}"></div>
+</div></section>
+
+{% schema %}
+{
+  "name": "Molduras de animais",
+  "settings": [
+    { "type": "text", "id": "etiqueta", "label": "Etiqueta", "default": "Novidade · molduras de animais 15 × 15 cm" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Borda o teu animal." },
+    { "type": "text", "id": "destaque", "label": "Título (parte em roxo)", "default": "Pendura-o na parede." },
+    { "type": "text", "id": "sub", "label": "Texto", "default": "Preço de lançamento: 15 € o kit, em vez de 17,90 €. Moldura em 13 cores, com 2 pés para pousar." },
+    { "type": "text", "id": "preco_kit", "label": "Preço do kit (€)", "default": "15" },
+    { "type": "text", "id": "preco_antes", "label": "Preço riscado do kit (€, vazio = sem desconto)", "default": "17,90" },
+    { "type": "text", "id": "preco_bordado", "label": "Preço já bordado (€)", "default": "49,90" }
+  ],
+  "presets": [ { "name": "Molduras de animais" } ]
+}
+{% endschema %}

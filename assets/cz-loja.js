@@ -449,5 +449,5 @@ faixa();natal();hero();colecoes();montra();ligarMontra();ligarVale();ligarCarrin
 if($("ficha")){ligarFicha();ligarPartilha();const fi=$("ficha");if(fi.classList.contains("inline")){const m=fi.dataset.modelo;if(PROD[m])abrirFicha(m)}}
 if(!CAT){conta();lerCarrinho()}
 if(CAT)document.querySelectorAll('header a.cartbtn').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();pedirDirect("Olá! Gostava de encomendar um kit Cruzinha.")}));
-window.CZloja={abrirFicha,abrirCarrinho,lerCarrinho,desenha,mod,PADRAO,amostra};
+window.CZloja={abrirFicha,abrirCarrinho,lerCarrinho,desenha,mod,PADRAO,amostra,pedirDirect,toast};
 })();
