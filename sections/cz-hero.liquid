@@ -3,7 +3,7 @@
     {%- if section.settings.kicker != blank -%}<span class="kicker">{{ section.settings.kicker | escape }}</span>{%- endif -%}
     <h1>{{ section.settings.titulo | escape }} <em>{{ section.settings.destaque | escape }}</em></h1>
     <p>{{ section.settings.texto | escape }}</p>
-    <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="cta" href="#molduras"><span>{{ section.settings.botao1 | escape }}</span></a><a class="cta ghost" href="#kits"><span>Ver as caixas · <span data-n-desenhos></span> desenhos</span></a></div>
+    <div class="hbtns"><a class="cta" href="#molduras"><span>{{ section.settings.botao1 | escape }}</span></a><a class="cta ghost" href="#kits"><span>Ver as caixas · <span data-n-desenhos></span> desenhos</span></a></div>
   </div>
   <div class="palco" aria-hidden="true">
     <img class="m m1" src="{{ 'cz-mold-raposa-marfim.webp' | asset_url }}" alt="" width="480" height="476">

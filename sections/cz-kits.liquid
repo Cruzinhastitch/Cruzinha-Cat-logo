@@ -1,5 +1,6 @@
 <section id="kits" class="sec linho-creme"><div class="wrap">
   <div class="shead"><div><span class="eyebrow">{{ section.settings.titulo | escape }}</span><h2>{{ section.settings.frase | escape }} <em>{{ section.settings.destaque | escape }}</em></h2></div><p style="max-width:42ch">{{ section.settings.sub | escape }}</p></div>
+  <p class="swipe" aria-hidden="true">Desliza para ver mais <span>→</span></p>
   <div class="dest" id="destaques" data-ids="{{ section.settings.destaques | escape }}"></div>
   <div class="vertodos"><button type="button" class="cta" id="verTodos" aria-expanded="false" aria-controls="todos"><span class="t">Ver os desenhos todos</span></button></div>
   <div id="todos" hidden>

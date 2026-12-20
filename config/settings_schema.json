@@ -24,6 +24,18 @@
         "default": "cruzinha.pt"
       },
       {
+        "type": "url",
+        "id": "tiktok",
+        "label": "Link do TikTok",
+        "info": "Por exemplo https://www.tiktok.com/@a-tua-conta. Vazio = o ícone não aparece."
+      },
+      {
+        "type": "url",
+        "id": "youtube",
+        "label": "Link do YouTube",
+        "info": "Por exemplo https://www.youtube.com/@o-teu-canal. Vazio = o ícone não aparece."
+      },
+      {
         "type": "text",
         "id": "whatsapp",
         "label": "Número de WhatsApp para os pedidos",

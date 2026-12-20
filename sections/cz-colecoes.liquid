@@ -1,15 +1,4 @@
-<section id="colecoes" style="padding-bottom:0"><div class="wrap">
-  <div class="shead"><div><h2>{{ section.settings.titulo | escape }}</h2><p>{{ section.settings.sub | escape }}</p></div></div>
-  <div class="cols" id="cols"></div>
-</div></section>
-<script>
-window.CZ_COLS = [
-{%- for block in section.blocks -%}
-  {"nome":{{ block.settings.nome | json }},"tag":{{ block.settings.tag | default: block.settings.nome | json }},"data":{{ block.settings.data | json }},"cor":{{ block.settings.cor | json }},"fundo":{{ block.settings.fundo | json }}}{%- unless forloop.last -%},{%- endunless -%}
-{%- endfor -%}
-];
-</script>
-
+{%- comment -%}Secção retirada a 20 dez (decisão do José): não mostra nada.{%- endcomment -%}
 {% schema %}
 {
   "name": "Coleções",

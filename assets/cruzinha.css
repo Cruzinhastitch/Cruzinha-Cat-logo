@@ -451,3 +451,41 @@ section.sec .shead{margin-bottom:36px;align-items:flex-end}
 .ugc{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
 @media(max-width:900px){.ugc{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.ugc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ===== Ajustes de 20 dez (telemóvel) ===== */
+.hbtns{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){
+ .hgrid{row-gap:16px}
+ .hgrid>div:first-child{display:contents}
+ .hgrid .kicker{justify-self:start}
+ .hero h1{margin:0}.hero p{margin:0}
+ .palco{order:2;margin:6px 0}
+ .hbtns{order:3;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .hbtns .cta{font-size:15px;line-height:1.2;padding:12px 10px;min-height:52px;justify-content:center;text-align:center;border-radius:14px}
+}
+/* deslizar (molduras e caixas) */
+.swipe{display:none}
+@media(max-width:700px){
+ .swipe{display:flex;align-items:center;gap:8px;margin:-18px 0 14px;font-weight:800;font-size:15px;color:var(--coral-txt)}
+ .sol .swipe{color:#fff}
+ .swipe span{display:inline-block;animation:czswipe 1.4s ease-in-out infinite}
+ .mgrid,.dest{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -16px;padding:4px 16px 20px;scrollbar-width:none}
+ .mgrid::-webkit-scrollbar,.dest::-webkit-scrollbar{display:none}
+ .mcard,.dcard{flex:0 0 84%;scroll-snap-align:center}
+ .dcard h3,.mcard h3{font-size:22px}
+ .thumbs{flex-wrap:wrap;overflow:visible;gap:6px}
+ .thumbs button{flex:0 0 40px;height:40px;padding:2px;border-radius:8px}
+}
+@keyframes czswipe{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@media(prefers-reduced-motion:reduce){.swipe span{animation:none}}
+/* barra do preço da ficha, mais baixa no telemóvel */
+@media(max-width:700px){
+ .buy{flex-wrap:nowrap!important;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important}
+ .buy .price.p2{font-size:21px!important;line-height:1;flex:none;width:auto!important;margin:0!important}
+ .buy .qty{flex:none}.buy .qty button{width:28px;height:40px;font-size:16px}.buy .qty span{min-width:20px}
+ .buy .add,.buy .cta{flex:1 1 auto;min-width:0;min-height:44px;font-size:14px!important;padding:0 10px!important;box-shadow:0 3px 0 var(--red2)}
+}
+/* redes sociais no rodapé */
+.social{display:flex;gap:12px;align-items:center;flex-basis:100%}
+.social a{width:44px;height:44px;border-radius:50%;background:rgba(245,232,204,.12);color:var(--creme);display:grid;place-items:center;transition:background .2s}
+.social a:hover{background:var(--coral);color:#fff}
+.social svg{width:22px;height:22px}
