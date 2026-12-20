@@ -189,7 +189,7 @@ function hero(){document.querySelectorAll("canvas[data-hero]").forEach(c=>{const
 function colecoes(){const el=$("cols");if(!el)return;if(!COLECOES.length){const s=el.closest("section");if(s)s.hidden=true;return}
  el.innerHTML=COLECOES.map(c=>`<button class="col" data-col="${esc(c.nome)}" style="--cf:${c.fundo||"#e3ecf6"};--cc:${c.cor||"#1f3a5f"}"><div class="cpics">${c.kits.slice(0,3).map(()=>"<canvas></canvas>").join("")}</div><span class="cdata">${esc(c.data||"")}</span><b>${esc(c.nome)}</b><span class="cver">Ver coleção →</span></button>`).join("");
  [...el.querySelectorAll(".col")].forEach((b,i)=>b.querySelectorAll("canvas").forEach((cv,k)=>{const id=COLECOES[i].kits[k];desenha(cv,mod(id),"redonda",PADRAO[id]||"#f5f3ec","A",130)}));
- el.addEventListener("click",e=>{const b=e.target.closest("[data-col]");if(!b)return;filtro=b.dataset.col;montra();const k=$("kits");if(k)k.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})}
+ el.addEventListener("click",e=>{const b=e.target.closest("[data-col]");if(!b)return;filtro=b.dataset.col;montra();{const t=$("todos");if(t)t.hidden=false}const k=$("kits");if(k)k.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})}
 const CORCX=[["#f5f3ec","Branco marfim"],["#d9d3c4","Branco osso"],["#1a1a1a","Preto carvão"],["#1f3a5f","Azul escuro"],["#a3d8e1","Azul gelo"],["#5c6b45","Verde escuro"],["#61c680","Verde relva"],["#c5e38d","Verde maçã"],["#e1d3a8","Bege deserto"],["#4d3324","Chocolate"],["#f5d45e","Amarelo limão"],["#f59a5f","Laranja tangerina"],["#ae96d4","Lilás"]];
 function corCaixa(e){const d=e.target.closest("[data-cx]");if(!d)return false;e.preventDefault();e.stopPropagation();const card=d.closest(".prod"),id=card.dataset.id,c=d.dataset.cx;card.querySelectorAll("[data-cx]").forEach(x=>x.classList.toggle("on",x===d));const n=card.querySelector(".corcx b");if(n)n.textContent=d.title;card.dataset.cor=c;desenha(card.querySelector("canvas"),mod(id),"redonda",c,"A",300,85,undefined,amostra(id,"redonda",85));return true}
 function montra(){const grade=$("grade");if(!grade)return;
@@ -205,6 +205,29 @@ function montra(){const grade=$("grade");if(!grade)return;
   <div class="row"><span class="price"><small style="font-size:13px;color:var(--soft);font-family:Nunito,system-ui,sans-serif;font-weight:700">desde </small>${isNaN(pr)?"":eur(pr)}</span></div><span class="corcx">Caixa: <b>${esc((CORCX.find(c=>c[0]===(PADRAO[id]||"#f5f3ec"))||CORCX[0])[1])}</b></span><span class="cores" role="group" aria-label="Cor da caixa">${CORCX.map(c=>`<span role="button" tabindex="0" data-cx="${c[0]}" class="${c[0]===(PADRAO[id]||"#f5f3ec")?"on":""}" style="background:${c[0]}" title="${c[1]}" aria-label="${c[1]}"></span>`).join("")}</span></div></a>`}).join("");
  const cards=[...grade.querySelectorAll(".prod")];let i=0;
  const step=()=>{const e=Math.min(i+2,cards.length);for(;i<e;i++){const id=cards[i].dataset.id;desenha(cards[i].querySelector("canvas"),mod(id),"redonda",PADRAO[id]||"#f5f3ec","A",300,85,undefined,amostra(id,"redonda",85))}if(i<cards.length)requestAnimationFrame(step)};step()}
+
+/* caixas em destaque: poucos cartões grandes; as miniaturas por baixo são a mesma caixa nas 13 cores */
+function destaques(){const box=$("destaques");if(!box)return;
+ const ids=(box.dataset.ids||"").split(",").map(x=>x.trim()).filter(id=>id&&PROD[id]&&mod(id));if(!ids.length){box.hidden=true;return}
+ const ini=id=>{const c=PADRAO[id]||"#f5f3ec";return CORCX.some(x=>x[0]===c)?c:CORCX[0][0]};
+ box.innerHTML=ids.map(id=>{const m=mod(id),G=grelha(m,"redonda","A"),pr=preco(id),c=ini(id),nm=(CORCX.find(x=>x[0]===c)||CORCX[0])[1];
+  const selo=m.tema==="Natal"?"Natal":facil(id)?"Principiante":"";
+  return `<div class="dcard" data-id="${id}" data-cor="${c}">
+  <a class="dpic" href="${PROD[id].u}" aria-label="${esc(PROD[id].t||m.nome)}">${selo?`<span class="selo">${selo}</span>`:""}<canvas class="big"></canvas></a>
+  <h3><a href="${PROD[id].u}">${esc(PROD[id].t||m.nome)}</a></h3>
+  <span class="dmeta">${nivel(G)} · ${G.pontos} pontos · ${tempo(G.pontos)} a bordar</span>
+  <span class="dpr">desde ${isNaN(pr)?"":eur(pr)} · Caixa: <b>${esc(nm)}</b></span>
+  <div class="thumbs" role="group" aria-label="Cor da caixa">${CORCX.map(x=>`<button type="button" data-tc="${x[0]}" class="${x[0]===c?"on":""}" title="${x[1]}" aria-label="${x[1]}" aria-pressed="${x[0]===c}"><canvas></canvas></button>`).join("")}</div>
+ </div>`}).join("");
+ const jobs=[];box.querySelectorAll(".dcard").forEach(card=>{const id=card.dataset.id,m=mod(id),a=amostra(id,"redonda",85);
+  jobs.push(()=>desenha(card.querySelector("canvas.big"),m,"redonda",card.dataset.cor,"A",420,85,undefined,a));
+  card.querySelectorAll("[data-tc]").forEach(b=>jobs.push(()=>desenha(b.querySelector("canvas"),m,"redonda",b.dataset.tc,"A",64,85,undefined,a)))});
+ box.querySelectorAll(".thumbs").forEach(t=>{const o=t.querySelector(".on");if(o)t.scrollLeft=Math.max(0,o.offsetLeft-t.offsetLeft-60)});
+ let k=0;const run=()=>{const e=Math.min(k+6,jobs.length);for(;k<e;k++)jobs[k]();if(k<jobs.length)requestAnimationFrame(run)};run();
+ box.addEventListener("click",e=>{const b=e.target.closest("[data-tc]");const card=e.target.closest(".dcard");if(!card)return;const id=card.dataset.id;
+  if(b){const c=b.dataset.tc;card.dataset.cor=c;card.querySelectorAll("[data-tc]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});card.querySelector(".dpr b").textContent=b.title;desenha(card.querySelector("canvas.big"),mod(id),"redonda",c,"A",420,85,undefined,amostra(id,"redonda",85));return}
+  const a=e.target.closest("a");if(!a||e.metaKey||e.ctrlKey||e.shiftKey||!$("ficha")||$("ficha").classList.contains("inline"))return;e.preventDefault();abrirFicha(id,card.dataset.cor)});
+ const vt=$("verTodos"),td=$("todos");if(vt&&td)vt.addEventListener("click",()=>{const abre=td.hidden;td.hidden=!abre;vt.setAttribute("aria-expanded",abre);vt.querySelector("span.t").textContent=abre?"Esconder os desenhos":"Ver os desenhos todos";if(abre)td.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})})}
 function ligarMontra(){const fl=$("filtros");if(fl)fl.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filtro=b.dataset.f;montra()});
  const g=$("grade");if(g){g.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest("[data-cx]"))corCaixa(e)})}if(g)g.addEventListener("click",e=>{if(corCaixa(e))return;const b=e.target.closest(".prod");if(!b||e.metaKey||e.ctrlKey||e.shiftKey||!$("ficha")||$("ficha").classList.contains("inline"))return;e.preventDefault();abrirFicha(b.dataset.id,b.dataset.cor)});
  document.querySelectorAll("[data-n-desenhos]").forEach(el=>el.textContent=KITS.filter(id=>!mod(id).custom).length)}
@@ -447,7 +470,7 @@ const sc=$("scrim");if(sc)sc.addEventListener("click",fechar);
 document.addEventListener("click",e=>{if(e.target.closest("[data-fechar]"))fechar()});
 document.addEventListener("click",e=>{const a=e.target.closest('a[href="#guia"]');if(a){const g=$("guia");if(g)g.open=true}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){fechar();const p=$("partilha");if(p)p.hidden=true}});
-faixa();natal();hero();colecoes();montra();ligarMontra();ligarVale();ligarCarrinho();
+faixa();natal();hero();colecoes();montra();destaques();ligarMontra();ligarVale();ligarCarrinho();
 if($("ficha")){ligarFicha();ligarPartilha();const fi=$("ficha");if(fi.classList.contains("inline")){const m=fi.dataset.modelo;if(PROD[m])abrirFicha(m)}}
 if(!CAT){conta();lerCarrinho()}
 if(CAT)document.querySelectorAll('header a.cartbtn').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();pedirDirect("Olá! Gostava de encomendar um kit Cruzinha.")}));

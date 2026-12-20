@@ -179,7 +179,7 @@
           "type": "pergunta",
           "settings": {
             "pergunta": "Quanto custa o envio?",
-            "resposta": "<p>Há duas opções para Portugal continental: <b>InPost</b>, levantas num cacifo ou Ponto Pack perto de ti, por 4,50 €; ou <b>CTT</b>, entregue em casa, por 6,00 €. A partir de 40 € o envio é grátis nas duas. Os vales-oferta seguem por email, sem portes.</p>"
+            "resposta": "<p>Há duas opções para Portugal continental: <b>InPost</b>, levantas num cacifo ou Ponto Pack perto de ti, por 4,50 €; ou <b>CTT</b>, entregue em casa, por 6,00 €. A partir de 40 € o envio é grátis nas duas.</p>"
           }
         },
         "q9": {
@@ -306,7 +306,6 @@
     "clientes",
     "como",
     "nokit",
-    "vales",
     "perguntas"
   ]
 }
