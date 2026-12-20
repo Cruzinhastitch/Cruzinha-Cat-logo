@@ -446,3 +446,8 @@ section.sec .shead{margin-bottom:36px;align-items:flex-end}
 .vertodos .cta{background:var(--roxo);box-shadow:0 5px 0 var(--roxo2)}
 #todos{margin-top:36px}
 @media(prefers-reduced-motion:reduce){.dpic canvas.big{transition:none}.dcard:hover canvas.big{transform:none;filter:none}}
+
+/* Bordados: 6 fotos pequenas numa linha */
+.ugc{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.ugc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.ugc{grid-template-columns:repeat(2,minmax(0,1fr))}}
