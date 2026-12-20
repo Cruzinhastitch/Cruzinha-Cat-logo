@@ -6,15 +6,18 @@
     <div class="hbtns"><a class="cta" href="#molduras"><span>{{ section.settings.botao1 | escape }}</span></a><a class="cta ghost" href="#kits"><span>Ver as caixas · <span data-n-desenhos></span> desenhos</span></a></div>
   </div>
   <div class="palco" aria-hidden="true">
-    <img class="m m1" src="{{ 'cz-mold-raposa-marfim.webp' | asset_url }}" alt="" width="480" height="476">
-    <img class="m m3" src="{{ 'cz-mold-ourico-marfim.webp' | asset_url }}" alt="" width="480" height="476">
-    <img class="m m2" src="{{ 'cz-mold-coruja-marfim.webp' | asset_url }}" alt="" width="480" height="476">
-    <img class="m m1 pt" src="{{ 'cz-mold-raposa-pontos.webp' | asset_url }}" alt="" width="480" height="476" >
-    <img class="m m3 pt" src="{{ 'cz-mold-ourico-pontos.webp' | asset_url }}" alt="" width="480" height="476" >
-    <img class="m m2 pt" src="{{ 'cz-mold-coruja-pontos.webp' | asset_url }}" alt="" width="480" height="476" >
-    <canvas class="cx1" data-hero="{{ section.settings.m1 | escape }}" data-cor="{{ section.settings.c1 }}"></canvas>
-    <canvas class="cx2" data-hero="{{ section.settings.m2 | escape }}" data-cor="{{ section.settings.c2 }}"></canvas>
-    <div class="bob">{% render 'cz-bobine', largura: 96 %}</div>
+    <div class="mols">
+      <img class="m m1" src="{{ 'cz-mold-raposa-marfim.webp' | asset_url }}" alt="" width="480" height="476">
+      <img class="m m1 pt" src="{{ 'cz-mold-raposa-pontos.webp' | asset_url }}" alt="" width="480" height="476">
+      <img class="m m3" src="{{ 'cz-mold-ourico-marfim.webp' | asset_url }}" alt="" width="480" height="476">
+      <img class="m m3 pt" src="{{ 'cz-mold-ourico-pontos.webp' | asset_url }}" alt="" width="480" height="476">
+      <img class="m m2" src="{{ 'cz-mold-coruja-marfim.webp' | asset_url }}" alt="" width="480" height="476">
+      <img class="m m2 pt" src="{{ 'cz-mold-coruja-pontos.webp' | asset_url }}" alt="" width="480" height="476">
+    </div>
+    <div class="cxrow">
+      {%- assign cxs = section.settings.caixas | default: 'painatal,eletrico,apaixonado,lua,azulejoflor' | split: ',' -%}
+      {%- for c in cxs limit: 5 -%}<canvas data-hero="{{ c | strip | escape }}"></canvas>{%- endfor -%}
+    </div>
   </div>
 </div></div>
 
@@ -27,12 +30,8 @@
     { "type": "text", "id": "destaque", "label": "Título (parte em coral)", "default": "Ou a tua caixa." },
     { "type": "textarea", "id": "texto", "label": "Texto", "default": "Molduras de 15 × 15 cm e caixas para bordar, impressas em 3D e já furadas, com os fios Anchor cortados à medida e o esquema a cores." },
     { "type": "text", "id": "botao1", "label": "Botão principal", "default": "Ver as molduras · desde 15 €" },
-    { "type": "header", "content": "As duas caixas da montra" },
-    { "type": "paragraph", "content": "Escreve o código do desenho (por exemplo painatal, apaixonado, azulejoflor, eletrico, lua)." },
-    { "type": "text", "id": "m1", "label": "Caixa da esquerda", "default": "painatal" },
-    { "type": "color", "id": "c1", "label": "Cor", "default": "#5c6b45" },
-    { "type": "text", "id": "m2", "label": "Caixa da direita", "default": "apaixonado" },
-    { "type": "color", "id": "c2", "label": "Cor", "default": "#1f3a5f" }
+    { "type": "header", "content": "Caixas da montra" },
+    { "type": "text", "id": "caixas", "label": "Caixas em fila (até 5)", "info": "Códigos dos desenhos, separados por vírgulas. A cor é a cor habitual de cada desenho.", "default": "painatal,eletrico,apaixonado,lua,azulejoflor" }
   ],
   "presets": [ { "name": "Montra principal" } ]
 }

@@ -12,7 +12,7 @@
     </div>
     <div class="mitem"><a href="{{ routes.root_url }}#kits">Caixas</a>
       <div class="mega"><div class="wrap">
-        <div class="mlist"><b>Caixas</b><a href="{{ routes.root_url }}#kits">Natal</a><a href="{{ routes.root_url }}#kits">Portugal</a><a href="{{ routes.root_url }}#kits">Animais</a><a href="{{ routes.root_url }}#kits">Smiles</a><a href="{{ routes.root_url }}#kits">Desenha a tua</a><a href="{{ routes.root_url }}#kits">Ver os desenhos todos</a></div>
+        <div class="mlist"><b>Caixas</b><a href="{{ routes.root_url }}#kits">Natal</a><a href="{{ routes.root_url }}#kits">Portugal</a><a href="{{ routes.root_url }}#kits">Animais</a><a href="{{ routes.root_url }}#kits">Smiles</a><a href="{{ routes.root_url }}#kits">Desenha a tua</a><a href="{{ routes.root_url }}#todos" data-todos>Ver os desenhos todos</a></div>
         <div class="mdest">
           <a href="{{ routes.root_url }}#kits"><span style="background:#F34E3D"><canvas data-hero="painatal" data-cor="#5c6b45" width="240" height="240"></canvas></span>Edição de Natal</a>
           <a href="{{ routes.root_url }}#kits"><span style="background:#F5E8CC"><canvas data-hero="apaixonado" data-cor="#1f3a5f" width="240" height="240"></canvas></span>Caixas desde 12,90 €</a>
@@ -28,7 +28,28 @@
   {%- else -%}
   <a class="cartbtn" id="abrirCarrinho" href="{{ routes.cart_url }}" data-abrir-carrinho aria-label="Abrir o carrinho">Carrinho <b id="nCart">{{ cart.item_count }}</b></a>
   {%- endif -%}
-</div></header>
+  <button type="button" class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="menuPainel" aria-label="Abrir o menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+</div>
+<div class="menupainel" id="menuPainel" hidden><div class="wrap">
+  <a href="{{ routes.root_url }}#molduras" data-fecha>Molduras de animais <small>Raposa, Coruja e Ouriço</small></a>
+  <a href="{{ routes.root_url }}#kits" data-fecha>Caixas em destaque</a>
+  <a href="{{ routes.root_url }}#todos" data-todos data-fecha>Todos os desenhos das caixas</a>
+  <a href="{{ routes.root_url }}#clientes" data-fecha>Bordados Cruzinha</a>
+  <a href="{{ routes.root_url }}#como" data-fecha>Como funciona</a>
+  <a href="{{ routes.root_url }}#perguntas" data-fecha>Perguntas frequentes</a>
+  <div class="msmall">
+    {%- for policy in shop.policies -%}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{%- endfor -%}
+    <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de reclamações</a>
+  </div>
+</div></div>
+<script>
+(function(){var b=document.getElementById("menuBtn"),p=document.getElementById("menuPainel");if(!b||!p)return;
+function f(abre){p.hidden=!abre;b.setAttribute("aria-expanded",abre);b.setAttribute("aria-label",abre?"Fechar o menu":"Abrir o menu");b.classList.toggle("on",abre)}
+b.addEventListener("click",function(){f(p.hidden)});
+p.addEventListener("click",function(e){if(e.target.closest("[data-fecha]"))f(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!p.hidden){f(false);b.focus()}});})();
+</script>
+</header>
 
 {% schema %}
 {
