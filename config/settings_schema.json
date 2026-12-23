@@ -33,6 +33,7 @@
         "type": "url",
         "id": "youtube",
         "label": "Link do YouTube",
+        "default": "https://www.youtube.com/channel/UC1ih5KM0yMYIWa4liHeQegA",
         "info": "Por exemplo https://www.youtube.com/@o-teu-canal. Vazio = o ícone não aparece."
       },
       {
